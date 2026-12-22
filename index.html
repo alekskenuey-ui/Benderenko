@@ -20,6 +20,19 @@
     content="Товари для дому, авто та щоденного комфорту. Пакуємо швидко, платите — після огляду на пошті. Доставка по всій Україні."
   />
   <meta property="og:locale" content="uk_UA" />
+  <meta property="og:image" content="https://benderenko.shop/assets/logo-full.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="1024" />
+  <meta property="og:image:alt" content="benderenko.shop — маскот із посилкою" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://benderenko.shop/assets/logo-full.png" />
+
+  <!-- Favicon та іконки для пристроїв -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
   <!-- Google Fonts: Rubik (заголовки) + Inter (основний текст) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -234,30 +247,18 @@
   <header class="glass-header sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
       <!-- Логотип -->
-      <!-- ПІДКАЗКА: коли підготуєте файл іконки, замініть SVG нижче на <img src="/assets/logo-icon.webp" alt="benderenko.shop" class="w-10 h-10 object-contain" /> -->
       <a href="#top" class="flex items-center gap-2.5 group shrink-0" aria-label="benderenko.shop — на головну">
-        <span class="w-10 h-10 rounded-xl bg-brand-dark flex items-center justify-center shadow-sm ring-1 ring-black/5 group-hover:scale-105 transition-transform">
-          <svg viewBox="0 0 48 48" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <!-- Солом'яний бриль -->
-            <ellipse cx="24" cy="14" rx="17" ry="4.2" fill="#E8B968" stroke="#141C24" stroke-width="1.6"/>
-            <path d="M13 13.2L15 7.5C15.5 6 19.2 5 24 5C28.8 5 32.5 6 33 7.5L35 13.2" fill="#F2CA7E" stroke="#141C24" stroke-width="1.6"/>
-            <path d="M13.8 11.2H34.2" stroke="#C81D25" stroke-width="2"/>
-            <!-- Голова робота -->
-            <rect x="14" y="15" width="20" height="20" rx="8" fill="#B8C7D6" stroke="#141C24" stroke-width="1.8"/>
-            <!-- Очі -->
-            <rect x="16.5" y="19.5" width="15" height="6.8" rx="3.4" fill="#141C24"/>
-            <rect x="18.2" y="20.9" width="5.2" height="4" rx="1.2" fill="#FFF7D6"/>
-            <rect x="24.6" y="20.9" width="5.2" height="4" rx="1.2" fill="#FFF7D6"/>
-            <rect x="20.3" y="22.1" width="1.8" height="1.8" fill="#141C24"/>
-            <rect x="26.1" y="22.1" width="1.8" height="1.8" fill="#141C24"/>
-            <!-- Усмішка -->
-            <rect x="18.5" y="28.4" width="11" height="3.8" rx="1.8" fill="#FFF7D6" stroke="#141C24" stroke-width="1.2"/>
-            <!-- Комірець-вишиванка -->
-            <path d="M13 39.5C13 36 17.5 34.5 24 34.5C30.5 34.5 35 36 35 39.5V43H13V39.5Z" fill="#FFFFFF" stroke="#141C24" stroke-width="1.6"/>
-            <path d="M20 35.5L24 39L28 35.5" stroke="#C81D25" stroke-width="1.8" stroke-linecap="round"/>
-            <circle cx="24" cy="40" r="1.3" fill="#F57600"/>
-          </svg>
-        </span>
+        <picture class="shrink-0 block w-10 h-10">
+          <source srcset="/assets/logo-icon.webp" type="image/webp" />
+          <img
+            src="/assets/logo-icon.png"
+            alt="benderenko.shop"
+            width="40"
+            height="40"
+            decoding="async"
+            class="w-10 h-10 rounded-xl object-contain shadow-sm group-hover:scale-105 transition-transform"
+          />
+        </picture>
         <span class="font-display font-extrabold text-xl tracking-tight text-brand-dark">
           benderenko<span class="text-brand-orange">.shop</span>
         </span>
@@ -417,73 +418,18 @@
                     style="background: repeating-conic-gradient(from 0deg at 50% 52%, rgba(245,118,0,0.35) 0deg 12deg, transparent 12deg 24deg);">
                   </div>
 
-                  <!-- Власний векторний SVG-маскот (мінімалістичний робот у брилі та вишиванці з посилкою) -->
-                  <!-- ПІДКАЗКА: для заміни на ваш готовий файл розкоментуйте <img> нижче та видаліть <svg> -->
-                  <!-- <img src="/assets/logo-full.webp" alt="benderenko.shop маскот із посилкою" class="relative z-10 w-64 h-64 object-contain" /> -->
-                  <svg viewBox="0 0 280 260" class="relative z-10 w-full max-w-[260px] h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Дружелюбний робот-помічник benderenko.shop у солом'яному брилі та вишиванці з посилкою">
-                    <!-- Коло-медальйон -->
-                    <circle cx="140" cy="134" r="102" fill="#141C24"/>
-                    <circle cx="140" cy="134" r="95" fill="#F57600"/>
-                    <path d="M140 39L165 134H115L140 39Z" fill="#FFB400" opacity="0.7"/>
-                    <path d="M235 134L140 159V109L235 134Z" fill="#FFB400" opacity="0.6"/>
-                    <path d="M45 134L140 109V159L45 134Z" fill="#FFB400" opacity="0.6"/>
-                    <path d="M72 67L140 134L108 175L72 67Z" fill="#141C24" opacity="0.25"/>
-                    <circle cx="140" cy="134" r="95" stroke="#FFFFFF" stroke-width="5"/>
-
-                    <!-- Тулуб / Вишиванка -->
-                    <path d="M72 218C76 176 102 158 140 158C178 158 204 176 208 218" fill="#FFFFFF" stroke="#141C24" stroke-width="4" stroke-linejoin="round"/>
-                    <!-- Орнамент вишиванки на грудях -->
-                    <path d="M126 160V212M154 160V212" stroke="#141C24" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.35"/>
-                    <polygon points="140,164 148,172 140,180 132,172" fill="#C81D25"/>
-                    <polygon points="140,168 144,172 140,176 136,172" fill="#FFFFFF"/>
-                    <polygon points="140,184 148,192 140,200 132,192" fill="#141C24"/>
-                    <polygon points="140,188 144,192 140,196 136,192" fill="#F57600"/>
-                    <!-- Червона китиця комірця -->
-                    <path d="M132 159C135 166 145 166 148 159" stroke="#C81D25" stroke-width="3.5" stroke-linecap="round"/>
-
-                    <!-- Рука зліва -->
-                    <path d="M84 182L72 214" stroke="#B8C7D6" stroke-width="12" stroke-linecap="round"/>
-                    <path d="M84 182L72 214" stroke="#141C24" stroke-width="2" stroke-linecap="round" opacity="0.25"/>
-
-                    <!-- Голова робота -->
-                    <rect x="98" y="84" width="84" height="78" rx="32" fill="#C5D2DE" stroke="#141C24" stroke-width="4"/>
-                    <path d="M108 100C108 94 114 91 122 91H158" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
-
-                    <!-- Окуляри-візор -->
-                    <rect x="108" y="106" width="64" height="26" rx="13" fill="#141C24"/>
-                    <rect x="114" y="111" width="23" height="16" rx="5" fill="#FFF7D6"/>
-                    <rect x="143" y="111" width="23" height="16" rx="5" fill="#FFF7D6"/>
-                    <rect x="123" y="116" width="7" height="7" rx="1.5" fill="#141C24"/>
-                    <rect x="150" y="116" width="7" height="7" rx="1.5" fill="#141C24"/>
-
-                    <!-- Усмішка -->
-                    <rect x="118" y="139" width="44" height="13" rx="6.5" fill="#FFF7D6" stroke="#141C24" stroke-width="2.5"/>
-                    <path d="M128 139V152M140 139V152M152 139V152" stroke="#141C24" stroke-width="1.8"/>
-
-                    <!-- Солом'яний бриль -->
-                    <ellipse cx="140" cy="84" rx="70" ry="15" fill="#E6B664" stroke="#141C24" stroke-width="3.8"/>
-                    <path d="M98 81L107 54C110 47 123 43 140 43C157 43 170 47 173 54L182 81" fill="#F2CA7E" stroke="#141C24" stroke-width="3.8"/>
-                    <path d="M101 73C124 80 156 80 179 73" stroke="#C81D25" stroke-width="7"/>
-                    <path d="M112 58H168" stroke="#141C24" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.35"/>
-
-                    <!-- Крафтова посилка -->
-                    <g transform="translate(152 162)">
-                      <path d="M0 16L44 0L84 16V62L40 78L0 62V16Z" fill="#D9A773" stroke="#141C24" stroke-width="3.5" stroke-linejoin="round"/>
-                      <path d="M0 16L40 32L84 16" stroke="#141C24" stroke-width="3" stroke-linejoin="round"/>
-                      <path d="M40 32V78" stroke="#141C24" stroke-width="3"/>
-                      <!-- Скотч -->
-                      <path d="M18 9L58 25L66 22L26 6L18 9Z" fill="#F5E1BE" stroke="#141C24" stroke-width="1.5"/>
-                      <!-- Накладна -->
-                      <rect x="8" y="34" width="22" height="18" rx="2" fill="#FFFFFF" stroke="#141C24" stroke-width="1.8" transform="skewY(21)"/>
-                      <path d="M12 41H24M12 45H21" stroke="#52606D" stroke-width="1.8" stroke-linecap="round"/>
-                    </g>
-
-                    <!-- Стрічка домену -->
-                    <path d="M52 214C100 232 180 232 228 214L222 242C176 258 104 258 58 242L52 214Z" fill="#141C24" stroke="#FFFFFF" stroke-width="2.5"/>
-                    <text x="140" y="236" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="20" fill="#FFFFFF">
-                      benderenko<tspan fill="#F57600">.shop</tspan>
-                    </text>
-                  </svg>
+                  <!-- Маскот benderenko.shop -->
+                  <picture class="relative z-10 block">
+                    <source srcset="/assets/logo-full.webp" type="image/webp" />
+                    <img
+                      src="/assets/logo-full.png"
+                      alt="benderenko.shop — маскот із посилкою"
+                      width="280"
+                      height="280"
+                      fetchpriority="high"
+                      class="w-64 h-64 sm:w-[276px] sm:h-[276px] object-contain drop-shadow-md"
+                    />
+                  </picture>
                 </div>
 
                 <!-- Мобільна смужка переваг всередині картки -->
@@ -1079,18 +1025,19 @@
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-white/10">
         <!-- Колонка 1: лого і текст бренду -->
         <div>
-          <a href="#top" class="inline-flex items-center gap-2.5 mb-4">
-            <span class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center">
-              <svg viewBox="0 0 48 48" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <ellipse cx="24" cy="14" rx="17" ry="4.2" fill="#E8B968"/>
-                <path d="M13 13.2L15 7.5C15.5 6 19.2 5 24 5C28.8 5 32.5 6 33 7.5L35 13.2" fill="#F2CA7E"/>
-                <path d="M13.8 11.2H34.2" stroke="#C81D25" stroke-width="2"/>
-                <rect x="14" y="15" width="20" height="20" rx="8" fill="#C5D2DE"/>
-                <rect x="16.5" y="19.5" width="15" height="6.8" rx="3.4" fill="#141C24"/>
-                <rect x="18.2" y="20.9" width="5.2" height="4" rx="1.2" fill="#FFF7D6"/>
-                <rect x="24.6" y="20.9" width="5.2" height="4" rx="1.2" fill="#FFF7D6"/>
-              </svg>
-            </span>
+          <a href="#top" class="inline-flex items-center gap-2.5 mb-4 group">
+            <picture class="shrink-0 block w-9 h-9">
+              <source srcset="/assets/logo-icon.webp" type="image/webp" />
+              <img
+                src="/assets/logo-icon.png"
+                alt="benderenko.shop"
+                width="36"
+                height="36"
+                loading="lazy"
+                decoding="async"
+                class="w-9 h-9 rounded-xl object-contain group-hover:scale-105 transition-transform"
+              />
+            </picture>
             <span class="font-display font-extrabold text-xl text-white">benderenko<span class="text-brand-orange">.shop</span></span>
           </a>
           <div class="space-y-1 text-sm leading-relaxed">
