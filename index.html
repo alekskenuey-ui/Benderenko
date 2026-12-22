@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>benderenko.shop — Корисні товари для дому, авто та відпочинку з доставкою по Україні</title>
+  <meta
+    name="description"
+    content="Benderenko Shop — інтернет-магазин корисних товарів для дому, авто, гаджетів та відпочинку з доставкою по Україні. Оплата при отриманні після огляду, відправка за 24 години, обмін і повернення 14 днів."
+  />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#141C24" />
+
+  <!-- Open Graph для соцмереж і модерації -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="benderenko.shop" />
+  <meta property="og:title" content="benderenko.shop — Корисні речі без зайвих накруток" />
+  <meta
+    property="og:description"
+    content="Товари для дому, авто та щоденного комфорту. Пакуємо швидко, платите — після огляду на пошті. Доставка по всій Україні."
+  />
+  <meta property="og:locale" content="uk_UA" />
+
+  <!-- Google Fonts: Rubik (заголовки) + Inter (основний текст) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rubik:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#141C24',
+              darkSoft: '#1D2834',
+              orange: '#F57600',
+              orangeHover: '#DC6400',
+              amber: '#FFB400',
+              red: '#C81D25',
+              canvas: '#F6F7F9',
+              card: '#FFFFFF',
+              border: '#E3E7ED',
+              muted: '#52606D',
+            },
+          },
+          fontFamily: {
+            display: ['Rubik', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 30px -12px rgba(20, 28, 36, 0.08)',
+            lift: '0 20px 45px -16px rgba(20, 28, 36, 0.14)',
+            glow: '0 14px 30px -10px rgba(245, 118, 0, 0.35)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --brand-dark: #141C24;
+      --brand-orange: #F57600;
+      --brand-orange-hover: #DC6400;
+      --brand-amber: #FFB400;
+      --brand-red: #C81D25;
+      --brand-canvas: #F6F7F9;
+      --brand-border: #E3E7ED;
+      --brand-muted: #52606D;
+    }
+
+    html {
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--brand-canvas);
+      color: var(--brand-dark);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Rubik', 'Inter', sans-serif;
+    }
+
+    /* Тонкий індикатор прогресу скролу */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #F57600 0%, #FFB400 70%, #C81D25 100%);
+      z-index: 60;
+      transition: width 0.08s linear;
+    }
+
+    /* Скляний sticky-хедер */
+    .glass-header {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(227, 231, 237, 0.9);
+    }
+
+    /* Делікатна фонова сітка в Hero */
+    .hero-grid-bg {
+      background-image:
+        radial-gradient(circle at 82% 24%, rgba(245, 118, 0, 0.14), transparent 36%),
+        radial-gradient(circle at 12% 80%, rgba(255, 180, 0, 0.10), transparent 32%),
+        linear-gradient(to right, rgba(20, 28, 36, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 28, 36, 0.035) 1px, transparent 1px);
+      background-size: auto, auto, 36px 36px, 36px 36px;
+    }
+
+    /* Стильний геометричний патерн-смужка в стилі сучасної вишиванки */
+    .vyshyvanka-stripe {
+      height: 10px;
+      width: 100%;
+      background-color: #141C24;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='10' viewBox='0 0 48 10'%3E%3Crect width='48' height='10' fill='%23141C24'/%3E%3Cpolygon points='6,1 11,5 6,9 1,5' fill='%23C81D25'/%3E%3Cpolygon points='6,3 8,5 6,7 4,5' fill='%23FFFFFF'/%3E%3Cpolygon points='18,1 23,5 18,9 13,5' fill='%23F57600'/%3E%3Cpolygon points='18,3 20,5 18,7 16,5' fill='%23141C24'/%3E%3Cpolygon points='30,1 35,5 30,9 25,5' fill='%23FFFFFF'/%3E%3Cpolygon points='30,3 32,5 30,7 28,5' fill='%23C81D25'/%3E%3Cpolygon points='42,1 47,5 42,9 37,5' fill='%23FFB400'/%3E%3Cpolygon points='42,3 44,5 42,7 40,5' fill='%23141C24'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-position: center;
+    }
+
+    /* Інтерактивна 3D-tilt картка + mouse-follow radial glow */
+    .tilt-card {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.22s ease-out, box-shadow 0.25s ease;
+      overflow: hidden;
+    }
+
+    .tilt-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        340px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(245, 118, 0, 0.14),
+        transparent 62%
+      );
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      z-index: 1;
+    }
+
+    .tilt-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Плаваючі траст-капсули */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes floatAlt {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(6px); }
+    }
+
+    .animate-float-1 { animation: floatSlow 5.2s ease-in-out infinite; }
+    .animate-float-2 { animation: floatAlt 6s ease-in-out infinite; }
+    .animate-float-3 { animation: floatSlow 6.6s ease-in-out 0.6s infinite; }
+
+    /* Плавна поява блоків при скролі */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Анімація карток каталогу */
+    .product-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(245, 118, 0, 0.45);
+      box-shadow: 0 20px 45px -16px rgba(20, 28, 36, 0.14);
+    }
+
+    /* Акордеон FAQ */
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .faq-item[data-open="true"] .faq-icon {
+      transform: rotate(45deg);
+      background-color: #F57600;
+      color: #FFFFFF;
+      border-color: #F57600;
+    }
+
+    /* Повага до налаштувань доступності */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-brand-canvas text-brand-dark selection:bg-brand-orange selection:text-white">
+
+  <!-- Тонкий помаранчевий індикатор прогресу скролу -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="glass-header sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+      <!-- Логотип -->
+      <!-- ПІДКАЗКА: коли підготуєте файл іконки, замініть SVG нижче на <img src="./assets/logo-icon.webp" alt="benderenko.shop" class="w-10 h-10 object-contain" /> -->
+      <a href="#top" class="flex items-center gap-2.5 group shrink-0" aria-label="benderenko.shop — на головну">
+        <span class="w-10 h-10 rounded-xl bg-brand-dark flex items-center justify-center shadow-sm ring-1 ring-black/5 group-hover:scale-105 transition-transform">
+          <svg viewBox="0 0 48 48" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Солом'яний бриль -->
+            <ellipse cx="24" cy="14" rx="17" ry="4.2" fill="#E8B968" stroke="#141C24" stroke-width="1.6"/>
+            <path d="M13 13.2L15 7.5C15.5 6 19.2 5 24 5C28.8 5 32.5 6 33 7.5L35 13.2" fill="#F2CA7E" stroke="#141C24" stroke-width="1.6"/>
+            <path d="M13.8 11.2H34.2" stroke="#C81D25" stroke-width="2"/>
+            <!-- Голова робота -->
+            <rect x="14" y="15" width="20" height="20" rx="8" fill="#B8C7D6" stroke="#141C24" stroke-width="1.8"/>
+            <!-- Очі -->
+            <rect x="16.5" y="19.5" width="15" height="6.8" rx="3.4" fill="#141C24"/>
+            <rect x="18.2" y="20.9" width="5.2" height="4" rx="1.2" fill="#FFF7D6"/>
+            <rect x="24.6" y="20.9" width="5.2" height="4" rx="1.2" fill="#FFF7D6"/>
+            <rect x="20.3" y="22.1" width="1.8" height="1.8" fill="#141C24"/>
+            <rect x="26.1" y="22.1" width="1.8" height="1.8" fill="#141C24"/>
+            <!-- Усмішка -->
+            <rect x="18.5" y="28.4" width="11" height="3.8" rx="1.8" fill="#FFF7D6" stroke="#141C24" stroke-width="1.2"/>
+            <!-- Комірець-вишиванка -->
+            <path d="M13 39.5C13 36 17.5 34.5 24 34.5C30.5 34.5 35 36 35 39.5V43H13V39.5Z" fill="#FFFFFF" stroke="#141C24" stroke-width="1.6"/>
+            <path d="M20 35.5L24 39L28 35.5" stroke="#C81D25" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="24" cy="40" r="1.3" fill="#F57600"/>
+          </svg>
+        </span>
+        <span class="font-display font-extrabold text-xl tracking-tight text-brand-dark">
+          benderenko<span class="text-brand-orange">.shop</span>
+        </span>
+      </a>
+
+      <!-- Навігація (десктоп) -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-brand-muted" aria-label="Головна навігація">
+        <a href="#catalog" class="hover:text-brand-orange transition-colors">Каталог</a>
+        <a href="#about" class="hover:text-brand-orange transition-colors">Про нас</a>
+        <a href="#how-to-order" class="hover:text-brand-orange transition-colors">Як замовити</a>
+        <a href="#delivery" class="hover:text-brand-orange transition-colors">Доставка</a>
+        <a href="#faq" class="hover:text-brand-orange transition-colors">FAQ</a>
+        <a href="#contacts" class="hover:text-brand-orange transition-colors">Контакти</a>
+      </nav>
+
+      <!-- CTA + Бургер -->
+      <div class="flex items-center gap-2.5">
+        <a
+          href="#catalog"
+          class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white text-sm font-semibold shadow-glow transition-all active:scale-[0.98]"
+        >
+          <span>Переглянути товари</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+          </svg>
+        </a>
+
+        <button
+          id="menu-toggle"
+          type="button"
+          class="lg:hidden p-2.5 rounded-xl border border-brand-border bg-white text-brand-dark hover:border-brand-orange transition-colors"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Відкрити меню"
+        >
+          <svg id="menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6 6 18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Мобільне меню -->
+    <div id="mobile-menu" class="lg:hidden hidden border-t border-brand-border bg-white/95 backdrop-blur-md">
+      <nav class="px-4 py-4 flex flex-col gap-1 text-base font-medium text-brand-dark" aria-label="Мобільна навігація">
+        <a href="#catalog" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-brand-canvas">Каталог</a>
+        <a href="#about" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-brand-canvas">Про нас</a>
+        <a href="#how-to-order" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-brand-canvas">Як замовити</a>
+        <a href="#delivery" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-brand-canvas">Доставка і оплата</a>
+        <a href="#faq" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-brand-canvas">Часті питання (FAQ)</a>
+        <a href="#contacts" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-brand-canvas">Контакти</a>
+        <a
+          href="#catalog"
+          class="mobile-nav-link mt-2 inline-flex justify-center items-center gap-2 px-4 py-3 rounded-xl bg-brand-orange text-white font-semibold shadow-glow"
+        >
+          Переглянути товари
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ================= HERO ================= -->
+    <section class="hero-grid-bg relative overflow-hidden pt-10 pb-14 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Ліва колонка: текст -->
+          <div class="lg:col-span-7 reveal">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-brand-border shadow-sm text-xs sm:text-sm font-medium text-brand-dark mb-6">
+              <span class="w-2 h-2 rounded-full bg-brand-orange animate-pulse"></span>
+              <span>Інтернет-магазин корисних товарів по Україні</span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[54px] leading-[1.1] tracking-tight text-brand-dark">
+              Корисні речі без зайвих накруток.
+              <span class="text-brand-orange block sm:inline">Пакуємо швидко,</span>
+              платите — після огляду.
+            </h1>
+
+            <p class="mt-5 text-base sm:text-lg text-brand-muted leading-relaxed max-w-2xl">
+              <strong class="text-brand-dark font-semibold">benderenko.shop</strong> — це практичні товари для дому,
+              авто, щоденного комфорту та відпочинку. Жодних складних кошиків і передоплат:
+              обираєте потрібну річ, підтверджуєте відділення з менеджером і забираєте після перевірки на пошті.
+            </p>
+
+            <!-- Кнопки -->
+            <div class="mt-8 flex flex-col sm:flex-row gap-3.5 sm:items-center">
+              <a
+                href="#catalog"
+                class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-brand-orange hover:bg-brand-orangeHover text-white font-semibold text-base shadow-glow transition-all active:scale-[0.98]"
+              >
+                <span>Дивитися каталог</span>
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                </svg>
+              </a>
+              <a
+                href="#how-to-order"
+                class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white hover:bg-brand-canvas border border-brand-border text-brand-dark font-semibold text-base shadow-sm transition-all"
+              >
+                <span>Як ми працюємо</span>
+              </a>
+            </div>
+
+            <!-- 3 чіткі плашки довіри -->
+            <div class="mt-8 flex flex-wrap gap-2.5 sm:gap-3">
+              <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-brand-border text-xs sm:text-sm font-medium text-brand-dark">
+                <svg class="w-4 h-4 text-brand-orange shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Оплата при отриманні</span>
+              </div>
+              <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-brand-border text-xs sm:text-sm font-medium text-brand-dark">
+                <svg class="w-4 h-4 text-brand-orange shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Перевірка на пошті</span>
+              </div>
+              <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-brand-border text-xs sm:text-sm font-medium text-brand-dark">
+                <svg class="w-4 h-4 text-brand-orange shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Обмін і повернення 14 днів</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Права колонка: інтерактивна 3D-tilt вітрина з SVG-маскотом -->
+          <div class="lg:col-span-5 relative flex justify-center reveal">
+            <div class="relative w-full max-w-[430px] pt-4 pb-6 px-2">
+              <!-- Плаваюча капсула 1 -->
+              <div class="animate-float-1 hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white border border-brand-border shadow-soft text-xs font-semibold text-brand-dark absolute -left-4 top-10 z-20">
+                <span class="w-6 h-6 rounded-lg bg-orange-50 text-brand-orange flex items-center justify-center">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                </span>
+                <span>Відправка за 24 год</span>
+              </div>
+
+              <!-- Плаваюча капсула 2 -->
+              <div class="animate-float-2 hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white border border-brand-border shadow-soft text-xs font-semibold text-brand-dark absolute -right-3 top-28 z-20">
+                <span class="w-6 h-6 rounded-lg bg-amber-50 text-brand-amber flex items-center justify-center">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </span>
+                <span>Огляд на пошті</span>
+              </div>
+
+              <!-- Плаваюча капсула 3 -->
+              <div class="animate-float-3 hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-brand-dark text-white shadow-lift text-xs font-semibold absolute left-6 bottom-0 z-20">
+                <span class="w-6 h-6 rounded-lg bg-white/15 text-brand-amber flex items-center justify-center">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+                </span>
+                <span>Без передоплати</span>
+              </div>
+
+              <!-- Головна 3D-tilt картка -->
+              <div class="tilt-card rounded-3xl bg-white border border-brand-border shadow-lift p-5 sm:p-7 relative z-10">
+                <div class="rounded-2xl bg-gradient-to-br from-[#FFF6EB] via-[#FFFFFF] to-[#EEF3F8] border border-brand-border/70 p-4 flex flex-col items-center justify-center relative overflow-hidden">
+                  <!-- Промені позаду маскота -->
+                  <div class="absolute inset-0 opacity-25 pointer-events-none" aria-hidden="true"
+                    style="background: repeating-conic-gradient(from 0deg at 50% 52%, rgba(245,118,0,0.35) 0deg 12deg, transparent 12deg 24deg);">
+                  </div>
+
+                  <!-- Власний векторний SVG-маскот (мінімалістичний робот у брилі та вишиванці з посилкою) -->
+                  <!-- ПІДКАЗКА: для заміни на ваш готовий файл розкоментуйте <img> нижче та видаліть <svg> -->
+                  <!-- <img src="./assets/logo-full.webp" alt="benderenko.shop маскот із посилкою" class="relative z-10 w-64 h-64 object-contain" /> -->
+                  <svg viewBox="0 0 280 260" class="relative z-10 w-full max-w-[260px] h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Дружелюбний робот-помічник benderenko.shop у солом'яному брилі та вишиванці з посилкою">
+                    <!-- Коло-медальйон -->
+                    <circle cx="140" cy="134" r="102" fill="#141C24"/>
+                    <circle cx="140" cy="134" r="95" fill="#F57600"/>
+                    <path d="M140 39L165 134H115L140 39Z" fill="#FFB400" opacity="0.7"/>
+                    <path d="M235 134L140 159V109L235 134Z" fill="#FFB400" opacity="0.6"/>
+                    <path d="M45 134L140 109V159L45 134Z" fill="#FFB400" opacity="0.6"/>
+                    <path d="M72 67L140 134L108 175L72 67Z" fill="#141C24" opacity="0.25"/>
+                    <circle cx="140" cy="134" r="95" stroke="#FFFFFF" stroke-width="5"/>
+
+                    <!-- Тулуб / Вишиванка -->
+                    <path d="M72 218C76 176 102 158 140 158C178 158 204 176 208 218" fill="#FFFFFF" stroke="#141C24" stroke-width="4" stroke-linejoin="round"/>
+                    <!-- Орнамент вишиванки на грудях -->
+                    <path d="M126 160V212M154 160V212" stroke="#141C24" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.35"/>
+                    <polygon points="140,164 148,172 140,180 132,172" fill="#C81D25"/>
+                    <polygon points="140,168 144,172 140,176 136,172" fill="#FFFFFF"/>
+                    <polygon points="140,184 148,192 140,200 132,192" fill="#141C24"/>
+                    <polygon points="140,188 144,192 140,196 136,192" fill="#F57600"/>
+                    <!-- Червона китиця комірця -->
+                    <path d="M132 159C135 166 145 166 148 159" stroke="#C81D25" stroke-width="3.5" stroke-linecap="round"/>
+
+                    <!-- Рука зліва -->
+                    <path d="M84 182L72 214" stroke="#B8C7D6" stroke-width="12" stroke-linecap="round"/>
+                    <path d="M84 182L72 214" stroke="#141C24" stroke-width="2" stroke-linecap="round" opacity="0.25"/>
+
+                    <!-- Голова робота -->
+                    <rect x="98" y="84" width="84" height="78" rx="32" fill="#C5D2DE" stroke="#141C24" stroke-width="4"/>
+                    <path d="M108 100C108 94 114 91 122 91H158" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+
+                    <!-- Окуляри-візор -->
+                    <rect x="108" y="106" width="64" height="26" rx="13" fill="#141C24"/>
+                    <rect x="114" y="111" width="23" height="16" rx="5" fill="#FFF7D6"/>
+                    <rect x="143" y="111" width="23" height="16" rx="5" fill="#FFF7D6"/>
+                    <rect x="123" y="116" width="7" height="7" rx="1.5" fill="#141C24"/>
+                    <rect x="150" y="116" width="7" height="7" rx="1.5" fill="#141C24"/>
+
+                    <!-- Усмішка -->
+                    <rect x="118" y="139" width="44" height="13" rx="6.5" fill="#FFF7D6" stroke="#141C24" stroke-width="2.5"/>
+                    <path d="M128 139V152M140 139V152M152 139V152" stroke="#141C24" stroke-width="1.8"/>
+
+                    <!-- Солом'яний бриль -->
+                    <ellipse cx="140" cy="84" rx="70" ry="15" fill="#E6B664" stroke="#141C24" stroke-width="3.8"/>
+                    <path d="M98 81L107 54C110 47 123 43 140 43C157 43 170 47 173 54L182 81" fill="#F2CA7E" stroke="#141C24" stroke-width="3.8"/>
+                    <path d="M101 73C124 80 156 80 179 73" stroke="#C81D25" stroke-width="7"/>
+                    <path d="M112 58H168" stroke="#141C24" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.35"/>
+
+                    <!-- Крафтова посилка -->
+                    <g transform="translate(152 162)">
+                      <path d="M0 16L44 0L84 16V62L40 78L0 62V16Z" fill="#D9A773" stroke="#141C24" stroke-width="3.5" stroke-linejoin="round"/>
+                      <path d="M0 16L40 32L84 16" stroke="#141C24" stroke-width="3" stroke-linejoin="round"/>
+                      <path d="M40 32V78" stroke="#141C24" stroke-width="3"/>
+                      <!-- Скотч -->
+                      <path d="M18 9L58 25L66 22L26 6L18 9Z" fill="#F5E1BE" stroke="#141C24" stroke-width="1.5"/>
+                      <!-- Накладна -->
+                      <rect x="8" y="34" width="22" height="18" rx="2" fill="#FFFFFF" stroke="#141C24" stroke-width="1.8" transform="skewY(21)"/>
+                      <path d="M12 41H24M12 45H21" stroke="#52606D" stroke-width="1.8" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- Стрічка домену -->
+                    <path d="M52 214C100 232 180 232 228 214L222 242C176 258 104 258 58 242L52 214Z" fill="#141C24" stroke="#FFFFFF" stroke-width="2.5"/>
+                    <text x="140" y="236" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="20" fill="#FFFFFF">
+                      benderenko<tspan fill="#F57600">.shop</tspan>
+                    </text>
+                  </svg>
+                </div>
+
+                <!-- Мобільна смужка переваг всередині картки -->
+                <div class="mt-4 grid grid-cols-3 gap-2 text-center">
+                  <div class="rounded-xl bg-brand-canvas py-2.5 px-2">
+                    <div class="font-display font-bold text-sm text-brand-dark">24 год</div>
+                    <div class="text-[11px] text-brand-muted">Відправка</div>
+                  </div>
+                  <div class="rounded-xl bg-brand-canvas py-2.5 px-2">
+                    <div class="font-display font-bold text-sm text-brand-dark">0 грн</div>
+                    <div class="text-[11px] text-brand-muted">Передоплата</div>
+                  </div>
+                  <div class="rounded-xl bg-brand-canvas py-2.5 px-2">
+                    <div class="font-display font-bold text-sm text-brand-dark">14 днів</div>
+                    <div class="text-[11px] text-brand-muted">Повернення</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ПОЛОСА ФАКТІВ / ДОВІРИ ================= -->
+    <section class="bg-brand-dark text-white py-10 sm:py-12 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+          <div class="flex items-start gap-3.5 reveal">
+            <span class="w-11 h-11 rounded-2xl bg-brand-orange/20 text-brand-orange flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>
+            </span>
+            <div>
+              <div class="font-display font-bold text-xl sm:text-2xl leading-tight">0 грн</div>
+              <div class="text-xs sm:text-sm text-slate-300 mt-0.5">передоплати при замовленні</div>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3.5 reveal">
+            <span class="w-11 h-11 rounded-2xl bg-brand-amber/20 text-brand-amber flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </span>
+            <div>
+              <div class="font-display font-bold text-xl sm:text-2xl leading-tight">24 год</div>
+              <div class="text-xs sm:text-sm text-slate-300 mt-0.5">орієнтовна відправка зі складу</div>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3.5 reveal">
+            <span class="w-11 h-11 rounded-2xl bg-white/10 text-white flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            </span>
+            <div>
+              <div class="font-display font-bold text-xl sm:text-2xl leading-tight">14 днів</div>
+              <div class="text-xs sm:text-sm text-slate-300 mt-0.5">на обмін і повернення товару</div>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3.5 reveal">
+            <span class="w-11 h-11 rounded-2xl bg-brand-orange/20 text-brand-orange flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </span>
+            <div>
+              <div class="font-display font-bold text-xl sm:text-2xl leading-tight">7/7</div>
+              <div class="text-xs sm:text-sm text-slate-300 mt-0.5">підтримка без вихідних 09–20</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= КАТАЛОГ ================= -->
+    <section id="catalog" class="py-16 sm:py-20 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-brand-orange mb-2">Вітрина магазину</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-brand-dark">Популярні категорії товарів</h2>
+            <p class="mt-2.5 text-brand-muted max-w-xl text-sm sm:text-base">
+              Практичні речі для щоденних задач. Нижче наведено приклади позицій для наповнення вітрини — кожна картка веде на власну сторінку товару.
+            </p>
+          </div>
+
+          <!-- Інтерактивні фільтри -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Фільтр категорій каталогу">
+            <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-brand-dark text-white transition-all cursor-pointer">
+              Усі
+            </button>
+            <button type="button" data-filter="home" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-brand-border text-brand-muted hover:border-brand-orange hover:text-brand-dark transition-all cursor-pointer">
+              Для дому
+            </button>
+            <button type="button" data-filter="auto" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-brand-border text-brand-muted hover:border-brand-orange hover:text-brand-dark transition-all cursor-pointer">
+              Автотовари
+            </button>
+            <button type="button" data-filter="gadgets" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-brand-border text-brand-muted hover:border-brand-orange hover:text-brand-dark transition-all cursor-pointer">
+              Гаджети
+            </button>
+            <button type="button" data-filter="outdoor" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white border border-brand-border text-brand-muted hover:border-brand-orange hover:text-brand-dark transition-all cursor-pointer">
+              Відпочинок
+            </button>
+          </div>
+        </div>
+
+        <!-- Сітка карток товарів -->
+        <div id="catalog-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Картки рендеряться з JS для зручного розширення -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ПРО НАС ================= -->
+    <section id="about" class="py-16 sm:py-20 bg-white border-y border-brand-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div class="lg:col-span-5 reveal">
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-brand-orange mb-2">Про benderenko.shop</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-brand-dark leading-tight">
+              Простий магазин, де все зрозуміло з першого кліку
+            </h2>
+            <p class="mt-4 text-brand-muted leading-relaxed">
+              Ми зібрали під одним дахом корисні товари для побуту, автомобіля, подорожей та роботи.
+              Без нав'язливих скриптів, прихованих платежів і дрібного шрифту — ви одразу бачите опис,
+              орієнтовні умови доставки та можете спокійно перевірити посилку перед оплатою.
+            </p>
+            <div class="mt-6 p-4 rounded-2xl bg-brand-canvas border border-brand-border flex items-start gap-3">
+              <span class="w-8 h-8 rounded-xl bg-brand-orange/15 text-brand-orange flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+              </span>
+              <p class="text-sm text-brand-muted">
+                Усі замовлення підтверджуються живим менеджером телефоном — ми уточнюємо комплектацію,
+                колір та найближче відділення, щоб ви отримали саме те, що замовляли.
+              </p>
+            </div>
+          </div>
+
+          <!-- 4 картки цінностей -->
+          <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4 sm:gap-5">
+            <div class="tilt-card rounded-2xl bg-brand-canvas border border-brand-border p-6 reveal">
+              <span class="w-11 h-11 rounded-2xl bg-white border border-brand-border shadow-sm text-brand-orange flex items-center justify-center mb-4 relative z-10">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              </span>
+              <h3 class="font-display font-bold text-lg text-brand-dark relative z-10">Перевірка перед відправкою</h3>
+              <p class="mt-2 text-sm text-brand-muted leading-relaxed relative z-10">
+                Кожна посилка оглядається на комплектність та цілісність пакування перед передачею перевізнику.
+              </p>
+            </div>
+
+            <div class="tilt-card rounded-2xl bg-brand-canvas border border-brand-border p-6 reveal">
+              <span class="w-11 h-11 rounded-2xl bg-white border border-brand-border shadow-sm text-brand-orange flex items-center justify-center mb-4 relative z-10">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </span>
+              <h3 class="font-display font-bold text-lg text-brand-dark relative z-10">Прозорі ціни</h3>
+              <p class="mt-2 text-sm text-brand-muted leading-relaxed relative z-10">
+                Підсумкова вартість товару та орієнтовна ціна доставки завжди озвучуються під час підтвердження заявки.
+              </p>
+            </div>
+
+            <div class="tilt-card rounded-2xl bg-brand-canvas border border-brand-border p-6 reveal">
+              <span class="w-11 h-11 rounded-2xl bg-white border border-brand-border shadow-sm text-brand-orange flex items-center justify-center mb-4 relative z-10">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <h3 class="font-display font-bold text-lg text-brand-dark relative z-10">Живий зв'язок без ботів</h3>
+              <p class="mt-2 text-sm text-brand-muted leading-relaxed relative z-10">
+                Якщо є питання щодо розміру, живлення чи доставки — відповідаємо по суті у робочі години щодня.
+              </p>
+            </div>
+
+            <div class="tilt-card rounded-2xl bg-brand-canvas border border-brand-border p-6 reveal">
+              <span class="w-11 h-11 rounded-2xl bg-white border border-brand-border shadow-sm text-brand-orange flex items-center justify-center mb-4 relative z-10">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+              </span>
+              <h3 class="font-display font-bold text-lg text-brand-dark relative z-10">Чесне повернення</h3>
+              <p class="mt-2 text-sm text-brand-muted leading-relaxed relative z-10">
+                Не підійшов товар або передумали? Оформимо обмін чи повернення протягом 14 днів за правилами чинного законодавства.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ЯК ЗАМОВИТИ ================= -->
+    <section id="how-to-order" class="py-16 sm:py-20 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-14 reveal">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-brand-orange mb-2">Шлях замовлення</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-brand-dark">Як замовити за 4 прості кроки</h2>
+          <p class="mt-3 text-brand-muted text-sm sm:text-base">
+            Мінімум формальностей — усе займає пару хвилин із телефону.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 relative">
+          <!-- Горизонтальний конектор на десктопі -->
+          <div class="hidden lg:block absolute top-11 left-[12%] right-[12%] h-0.5 bg-gradient-to-r from-brand-orange/30 via-brand-amber/60 to-brand-orange/30" aria-hidden="true"></div>
+
+          <div class="relative bg-white rounded-3xl border border-brand-border p-6 shadow-soft reveal">
+            <div class="w-12 h-12 rounded-2xl bg-brand-dark text-white font-display font-extrabold text-lg flex items-center justify-center mb-5 relative z-10">
+              01
+            </div>
+            <h3 class="font-display font-bold text-lg text-brand-dark">Обираєте товар</h3>
+            <p class="mt-2 text-sm text-brand-muted leading-relaxed">
+              Переглядаєте опис і характеристики на сторінці потрібного товару в каталозі.
+            </p>
+          </div>
+
+          <div class="relative bg-white rounded-3xl border border-brand-border p-6 shadow-soft reveal">
+            <div class="w-12 h-12 rounded-2xl bg-brand-orange text-white font-display font-extrabold text-lg flex items-center justify-center mb-5 relative z-10 shadow-glow">
+              02
+            </div>
+            <h3 class="font-display font-bold text-lg text-brand-dark">Залишаєте заявку</h3>
+            <p class="mt-2 text-sm text-brand-muted leading-relaxed">
+              Вказуєте лише ім'я та номер телефону — жодних карток і передоплат на сайті.
+            </p>
+          </div>
+
+          <div class="relative bg-white rounded-3xl border border-brand-border p-6 shadow-soft reveal">
+            <div class="w-12 h-12 rounded-2xl bg-brand-dark text-white font-display font-extrabold text-lg flex items-center justify-center mb-5 relative z-10">
+              03
+            </div>
+            <h3 class="font-display font-bold text-lg text-brand-dark">Підтверджуєте деталі</h3>
+            <p class="mt-2 text-sm text-brand-muted leading-relaxed">
+              Менеджер зв'язується, уточнює кількість і номер відділення Нової Пошти чи Укрпошти.
+            </p>
+          </div>
+
+          <div class="relative bg-white rounded-3xl border border-brand-border p-6 shadow-soft reveal">
+            <div class="w-12 h-12 rounded-2xl bg-brand-amber text-brand-dark font-display font-extrabold text-lg flex items-center justify-center mb-5 relative z-10">
+              04
+            </div>
+            <h3 class="font-display font-bold text-lg text-brand-dark">Оглядаєте й оплачуєте</h3>
+            <p class="mt-2 text-sm text-brand-muted leading-relaxed">
+              Спокійно перевіряєте посилку у відділенні та оплачуєте тільки після огляду.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ОПЛАТА ТА ДОСТАВКА + КАЛЬКУЛЯТОР ================= -->
+    <section id="delivery" class="py-16 sm:py-20 bg-white border-y border-brand-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Ліворуч: умови -->
+          <div class="lg:col-span-6 reveal">
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-brand-orange mb-2">Доставка та оплата</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-brand-dark">Доставляємо по всій Україні</h2>
+            <p class="mt-3 text-brand-muted leading-relaxed text-sm sm:text-base">
+              Працюємо через перевірених національних перевізників. Ви можете отримати посилку у відділенні,
+              поштоматі або замовити адресну доставку кур'єром.
+            </p>
+
+            <div class="mt-6 space-y-4">
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-brand-canvas border border-brand-border">
+                <span class="w-11 h-11 rounded-xl bg-brand-red/10 text-brand-red font-display font-extrabold text-sm flex items-center justify-center shrink-0">НП</span>
+                <div>
+                  <h3 class="font-display font-bold text-brand-dark">Нова Пошта</h3>
+                  <p class="text-sm text-brand-muted mt-0.5">Середній термін доставки 1–3 робочі дні. Огляд товару у відділенні перед оплатою.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-brand-canvas border border-brand-border">
+                <span class="w-11 h-11 rounded-xl bg-brand-amber/20 text-brand-dark font-display font-extrabold text-sm flex items-center justify-center shrink-0">УП</span>
+                <div>
+                  <h3 class="font-display font-bold text-brand-dark">Укрпошта</h3>
+                  <p class="text-sm text-brand-muted mt-0.5">Зручний варіант для невеликих міст і сіл. Термін доставки зазвичай 3–6 робочих днів.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-brand-canvas border border-brand-border">
+                <span class="w-11 h-11 rounded-xl bg-brand-orange/15 text-brand-orange flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+                </span>
+                <div>
+                  <h3 class="font-display font-bold text-brand-dark">Оплата після огляду та 14 днів на повернення</h3>
+                  <p class="text-sm text-brand-muted mt-0.5">Оплата при отриманні (накладений платіж за тарифами перевізника). Обмін/повернення протягом 14 днів за умови збереження товарного вигляду.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Праворуч: інтерактивний міні-калькулятор -->
+          <div class="lg:col-span-6 reveal">
+            <div class="rounded-3xl bg-brand-dark text-white p-6 sm:p-8 shadow-lift relative overflow-hidden">
+              <div class="flex items-center justify-between gap-4 mb-6">
+                <div>
+                  <h3 class="font-display font-bold text-xl">Калькулятор орієнтовної доставки</h3>
+                  <p class="text-xs sm:text-sm text-slate-300 mt-1">Оберіть параметри, щоб оцінити термін та умови оплати</p>
+                </div>
+                <span class="w-10 h-10 rounded-xl bg-brand-orange/20 text-brand-orange flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/></svg>
+                </span>
+              </div>
+
+              <div class="space-y-4">
+                <!-- Перевізник -->
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Перевізник</label>
+                  <div class="grid grid-cols-2 gap-2.5">
+                    <button type="button" data-carrier="np" class="carrier-btn py-2.5 px-3 rounded-xl text-sm font-semibold bg-brand-orange text-white border border-brand-orange transition-all cursor-pointer">
+                      Нова Пошта
+                    </button>
+                    <button type="button" data-carrier="up" class="carrier-btn py-2.5 px-3 rounded-xl text-sm font-semibold bg-brand-darkSoft text-slate-200 border border-white/10 hover:border-white/30 transition-all cursor-pointer">
+                      Укрпошта
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Тип населеного пункту -->
+                <div>
+                  <label for="calc-city" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Тип населеного пункту</label>
+                  <select id="calc-city" class="w-full px-4 py-3 rounded-xl bg-brand-darkSoft border border-white/15 text-white text-sm focus:outline-none focus:border-brand-orange">
+                    <option value="center">Обласний центр</option>
+                    <option value="city">Місто / районний центр</option>
+                    <option value="village">Селище / село</option>
+                  </select>
+                </div>
+
+                <!-- Сума замовлення -->
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <label for="calc-amount" class="text-xs font-semibold uppercase tracking-wider text-slate-300">Сума замовлення</label>
+                    <span id="calc-amount-label" class="font-display font-bold text-brand-amber text-base">950 грн</span>
+                  </div>
+                  <input id="calc-amount" type="range" min="300" max="5000" step="50" value="950" class="w-full accent-[#F57600] cursor-pointer" />
+                  <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                    <span>300 грн</span>
+                    <span>5 000 грн</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Результат розрахунку -->
+              <div class="mt-6 pt-5 border-t border-white/10 grid sm:grid-cols-2 gap-3.5">
+                <div class="rounded-2xl bg-white/5 border border-white/10 p-3.5">
+                  <div class="text-xs text-slate-400">Орієнтовний термін</div>
+                  <div id="calc-days" class="font-display font-bold text-lg text-white mt-0.5">1–2 робочі дні</div>
+                </div>
+                <div class="rounded-2xl bg-white/5 border border-white/10 p-3.5">
+                  <div class="text-xs text-slate-400">Режим оплати</div>
+                  <div class="font-display font-bold text-sm text-brand-amber mt-1">При отриманні після огляду</div>
+                </div>
+              </div>
+              <div class="mt-3 rounded-2xl bg-brand-orange/15 border border-brand-orange/30 p-3.5 text-xs sm:text-sm text-orange-100 leading-relaxed" id="calc-hint">
+                Орієнтовна комісія за накладений платіж (Нова Пошта): <strong>~39 грн</strong> (20 грн + 2% від суми). Точний тариф перевізника уточнює менеджер.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ВІДГУКИ ПОКУПЦІВ ================= -->
+    <section id="reviews" class="py-16 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- ПІДКАЗКА: замініть приклади нижче на ваші реальні відгуки після перших відправок -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-brand-orange mb-2">Досвід клієнтів</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-brand-dark">Що кажуть покупці</h2>
+          </div>
+          <span class="text-xs text-brand-muted bg-white border border-brand-border px-3 py-1.5 rounded-full self-start sm:self-auto">
+            Приклади відгуків про сервіс
+          </span>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <article class="bg-white rounded-3xl border border-brand-border p-6 shadow-soft flex flex-col justify-between reveal">
+            <div>
+              <div class="flex items-center gap-1 text-brand-amber mb-4" aria-label="Оцінка 5 з 5">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              </div>
+              <p class="text-sm sm:text-base text-brand-dark leading-relaxed">
+                «Замовляв ліхтар для дому — передзвонили швидко, без нав'язування. Запакували акуратно, на пошті все перевірив і тільки тоді оплатив. Працює відмінно.»
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-brand-border flex items-center justify-between text-sm">
+              <span class="font-semibold text-brand-dark">Олександр М.</span>
+              <span class="text-brand-muted">м. Вінниця</span>
+            </div>
+          </article>
+
+          <article class="bg-white rounded-3xl border border-brand-border p-6 shadow-soft flex flex-col justify-between reveal">
+            <div>
+              <div class="flex items-center gap-1 text-brand-amber mb-4" aria-label="Оцінка 5 з 5">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              </div>
+              <p class="text-sm sm:text-base text-brand-dark leading-relaxed">
+                «Сподобалось, що не просили передоплату на карту. Органайзер у багажник приїхав на другий день, якість краща, ніж очікувала за ці гроші.»
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-brand-border flex items-center justify-between text-sm">
+              <span class="font-semibold text-brand-dark">Ірина К.</span>
+              <span class="text-brand-muted">м. Львів</span>
+            </div>
+          </article>
+
+          <article class="bg-white rounded-3xl border border-brand-border p-6 shadow-soft flex flex-col justify-between reveal">
+            <div>
+              <div class="flex items-center gap-1 text-brand-amber mb-4" aria-label="Оцінка 5 з 5">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              </div>
+              <p class="text-sm sm:text-base text-brand-dark leading-relaxed">
+                «Брав на подарунок термокружку. Уточнив деталі в підтримці — відповіли чітко і по справі. Дякую за швидку відправку!»
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-brand-border flex items-center justify-between text-sm">
+              <span class="font-semibold text-brand-dark">Дмитро П.</span>
+              <span class="text-brand-muted">м. Дніпро</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section id="faq" class="py-16 sm:py-20 bg-white border-y border-brand-border">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10 sm:mb-12 reveal">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-brand-orange mb-2">Часті питання</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-brand-dark">Відповіді на популярні запитання</h2>
+        </div>
+
+        <div class="space-y-3 reveal" id="faq-list">
+          <div class="faq-item rounded-2xl border border-brand-border bg-brand-canvas/60 overflow-hidden" data-open="true">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 text-left font-display font-semibold text-base sm:text-lg text-brand-dark cursor-pointer">
+              <span>Чи потрібна передоплата при замовленні?</span>
+              <span class="faq-icon w-8 h-8 rounded-full border border-brand-border bg-white flex items-center justify-center shrink-0 text-brand-dark transition-all">+</span>
+            </button>
+            <div class="faq-content" style="max-height: 220px;">
+              <p class="px-5 pb-5 text-sm sm:text-base text-brand-muted leading-relaxed">
+                Ні, передоплата не потрібна. Ви оплачуєте замовлення виключно при отриманні у відділенні Нової Пошти або Укрпошти після того, як оглянете товар.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item rounded-2xl border border-brand-border bg-brand-canvas/60 overflow-hidden" data-open="false">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 text-left font-display font-semibold text-base sm:text-lg text-brand-dark cursor-pointer">
+              <span>Скільки часу займає доставка?</span>
+              <span class="faq-icon w-8 h-8 rounded-full border border-brand-border bg-white flex items-center justify-center shrink-0 text-brand-dark transition-all">+</span>
+            </button>
+            <div class="faq-content">
+              <p class="px-5 pb-5 text-sm sm:text-base text-brand-muted leading-relaxed">
+                Зазвичай відправка відбувається протягом 24 годин після підтвердження замовлення. Доставка Новою Поштою займає 1–3 робочі дні, Укрпоштою — 3–6 робочих днів залежно від населеного пункту.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item rounded-2xl border border-brand-border bg-brand-canvas/60 overflow-hidden" data-open="false">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 text-left font-display font-semibold text-base sm:text-lg text-brand-dark cursor-pointer">
+              <span>Чи можна перевірити посилку на пошті?</span>
+              <span class="faq-icon w-8 h-8 rounded-full border border-brand-border bg-white flex items-center justify-center shrink-0 text-brand-dark transition-all">+</span>
+            </button>
+            <div class="faq-content">
+              <p class="px-5 pb-5 text-sm sm:text-base text-brand-muted leading-relaxed">
+                Обов'язково. Ми рекомендуємо відкривати посилку у відділенні, перевіряти комплектацію, зовнішній вигляд та працездатність товару до моменту оплати.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item rounded-2xl border border-brand-border bg-brand-canvas/60 overflow-hidden" data-open="false">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 text-left font-display font-semibold text-base sm:text-lg text-brand-dark cursor-pointer">
+              <span>Як працює обмін або повернення протягом 14 днів?</span>
+              <span class="faq-icon w-8 h-8 rounded-full border border-brand-border bg-white flex items-center justify-center shrink-0 text-brand-dark transition-all">+</span>
+            </button>
+            <div class="faq-content">
+              <p class="px-5 pb-5 text-sm sm:text-base text-brand-muted leading-relaxed">
+                Ви можете обміняти або повернути товар належної якості протягом 14 днів з моменту отримання за умови збереження товарного вигляду, пакування та комплектації. Напишіть на <a href="mailto:support@benderenko.shop" class="text-brand-orange font-medium hover:underline">support@benderenko.shop</a> — ми надамо інструкцію.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item rounded-2xl border border-brand-border bg-brand-canvas/60 overflow-hidden" data-open="false">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 text-left font-display font-semibold text-base sm:text-lg text-brand-dark cursor-pointer">
+              <span>Як зв'язатися з підтримкою магазину?</span>
+              <span class="faq-icon w-8 h-8 rounded-full border border-brand-border bg-white flex items-center justify-center shrink-0 text-brand-dark transition-all">+</span>
+            </button>
+            <div class="faq-content">
+              <p class="px-5 pb-5 text-sm sm:text-base text-brand-muted leading-relaxed">
+                Найшвидше — написати нам у Telegram-бот підтримки <a href="https://t.me/benderenko_support_bot" target="_blank" rel="noopener noreferrer" class="text-brand-orange font-medium hover:underline">@benderenko_support_bot</a> або надіслати лист на електронну пошту <a href="mailto:support@benderenko.shop" class="text-brand-orange font-medium hover:underline">support@benderenko.shop</a>. Графік роботи служби турботи: Пн–Нд, 09:00–20:00.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item rounded-2xl border border-brand-border bg-brand-canvas/60 overflow-hidden" data-open="false">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 text-left font-display font-semibold text-base sm:text-lg text-brand-dark cursor-pointer">
+              <span>Чи перевіряєте ви товари на справність?</span>
+              <span class="faq-icon w-8 h-8 rounded-full border border-brand-border bg-white flex items-center justify-center shrink-0 text-brand-dark transition-all">+</span>
+            </button>
+            <div class="faq-content">
+              <p class="px-5 pb-5 text-sm sm:text-base text-brand-muted leading-relaxed">
+                Так, перед відправкою склад перевіряє пакування, комплектність і візуальний стан замовлення. У разі виявлення заводського браку під час огляду на пошті або після отримання ми оперативно вирішуємо питання заміни.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= КОНТАКТИ (EMAIL + TELEGRAM) ================= -->
+    <section id="contacts" class="py-16 sm:py-20 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+          <!-- Ліва колонка: пошта, графік і підказка про ТТН -->
+          <div class="lg:col-span-7 reveal flex flex-col justify-between">
+            <div>
+              <span class="inline-block text-xs font-bold uppercase tracking-widest text-brand-orange mb-2">Контакти</span>
+              <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-brand-dark">Є питання щодо товару чи магазину?</h2>
+              <p class="mt-3 text-brand-muted text-sm sm:text-base leading-relaxed max-w-2xl">
+                Не любимо нескінченних форм і очікувань на лінії. Напишіть нам напряму — підкажемо щодо асортименту, умов доставки чи співпраці.
+              </p>
+
+              <div class="mt-7 grid sm:grid-cols-2 gap-3.5">
+                <a href="mailto:support@benderenko.shop" class="flex items-center gap-4 p-4 rounded-2xl bg-white border border-brand-border hover:border-brand-orange transition-colors shadow-sm group">
+                  <span class="w-11 h-11 rounded-xl bg-brand-orange/15 text-brand-orange flex items-center justify-center shrink-0 group-hover:bg-brand-orange group-hover:text-white transition-colors">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                  </span>
+                  <div class="min-w-0">
+                    <div class="text-xs text-brand-muted">Електронна пошта підтримки</div>
+                    <div class="font-semibold text-brand-dark truncate">support@benderenko.shop</div>
+                  </div>
+                </a>
+
+                <div class="flex items-center gap-4 p-4 rounded-2xl bg-white border border-brand-border shadow-sm">
+                  <span class="w-11 h-11 rounded-xl bg-brand-canvas text-brand-dark flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                  </span>
+                  <div>
+                    <div class="text-xs text-brand-muted">Графік роботи підтримки</div>
+                    <div class="font-semibold text-brand-dark">Пн–Нд, 09:00–20:00</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5 p-4 rounded-2xl bg-brand-amber/10 border border-brand-amber/30 flex items-start gap-3">
+              <svg class="w-5 h-5 text-brand-orange shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+              <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">
+                Якщо замовлення вже оформлене і потрібне ТТН або зміна відділення — найшвидше це вирішить оператор, який підтверджував вашу заявку, або SMS-повідомлення від перевізника.
+              </p>
+            </div>
+          </div>
+
+          <!-- Права колонка: картка Telegram -->
+          <div class="lg:col-span-5 reveal">
+            <div class="h-full bg-white rounded-3xl border border-brand-border p-6 sm:p-8 shadow-soft flex flex-col justify-between relative overflow-hidden">
+              <div class="absolute -top-12 -right-12 w-36 h-36 rounded-full bg-sky-500/10 blur-2xl pointer-events-none" aria-hidden="true"></div>
+              <div class="relative">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-orange/10 text-brand-orange text-xs font-bold uppercase tracking-wider">
+                  <span class="w-1.5 h-1.5 rounded-full bg-brand-orange"></span>
+                  Швидкий зв'язок
+                </span>
+                <h3 class="font-display font-bold text-xl sm:text-2xl text-brand-dark mt-4">Напишіть у Telegram</h3>
+                <p class="text-sm text-brand-muted mt-2 leading-relaxed">
+                  Оберіть наш Telegram-бот підтримки — зручно залишити запитання про товар, оплату чи доставку прямо зі смартфона. Відповідаємо у робочий час.
+                </p>
+              </div>
+
+              <div class="relative mt-6 pt-6 border-t border-brand-border flex flex-col gap-3">
+                <a
+                  href="https://t.me/benderenko_support_bot"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-2.5 w-full px-6 py-3.5 rounded-xl bg-[#229ED9] hover:bg-[#1C8BC2] text-white font-semibold text-sm shadow-sm transition-all active:scale-[0.98]"
+                >
+                  <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M21.944 4.11a1.1 1.1 0 0 0-1.156-.183L2.883 10.97c-.95.374-.93 1.723.03 2.07l4.602 1.662 1.778 5.66c.265.844 1.31 1.078 1.908.426l2.583-2.81 4.544 3.37c.725.537 1.76.153 1.94-.723l2.633-15.42a1.1 1.1 0 0 0-.957-1.095ZM9.39 14.37l8.21-5.17c.19-.12.39.14.23.29l-6.77 6.24-.26 2.86-1.41-4.22Z"/>
+                  </svg>
+                  <span>Написати в Telegram</span>
+                </a>
+                <div class="flex items-center justify-between gap-2 text-xs text-brand-muted">
+                  <a href="https://t.me/benderenko_support_bot" target="_blank" rel="noopener noreferrer" class="font-medium text-brand-dark hover:text-brand-orange transition-colors">
+                    @benderenko_support_bot
+                  </a>
+                  <button type="button" data-legal="policy" class="hover:text-brand-orange transition-colors cursor-pointer">
+                    Політика конфіденційності
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Декоративний брендовий розділювач у стилі вишиванки -->
+  <div class="vyshyvanka-stripe" aria-hidden="true"></div>
+
+  <!-- ================= ФУТЕР ================= -->
+  <footer class="bg-brand-dark text-slate-300 pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-white/10">
+        <!-- Колонка 1: лого і текст бренду -->
+        <div>
+          <a href="#top" class="inline-flex items-center gap-2.5 mb-4">
+            <span class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center">
+              <svg viewBox="0 0 48 48" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <ellipse cx="24" cy="14" rx="17" ry="4.2" fill="#E8B968"/>
+                <path d="M13 13.2L15 7.5C15.5 6 19.2 5 24 5C28.8 5 32.5 6 33 7.5L35 13.2" fill="#F2CA7E"/>
+                <path d="M13.8 11.2H34.2" stroke="#C81D25" stroke-width="2"/>
+                <rect x="14" y="15" width="20" height="20" rx="8" fill="#C5D2DE"/>
+                <rect x="16.5" y="19.5" width="15" height="6.8" rx="3.4" fill="#141C24"/>
+                <rect x="18.2" y="20.9" width="5.2" height="4" rx="1.2" fill="#FFF7D6"/>
+                <rect x="24.6" y="20.9" width="5.2" height="4" rx="1.2" fill="#FFF7D6"/>
+              </svg>
+            </span>
+            <span class="font-display font-extrabold text-xl text-white">benderenko<span class="text-brand-orange">.shop</span></span>
+          </a>
+          <div class="space-y-1 text-sm leading-relaxed">
+            <p class="font-medium text-white">© <span id="current-year">2026</span> BENDERENKO</p>
+            <p class="text-slate-300">Усі права захищено</p>
+            <p class="text-slate-400 pt-1.5">Інтернет-магазин практичних товарів для дому і побуту</p>
+          </div>
+        </div>
+
+        <!-- Колонка 2: розділи -->
+        <div>
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Розділи сайту</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#catalog" class="text-slate-400 hover:text-brand-orange transition-colors">Каталог товарів</a></li>
+            <li><a href="#about" class="text-slate-400 hover:text-brand-orange transition-colors">Про нас</a></li>
+            <li><a href="#how-to-order" class="text-slate-400 hover:text-brand-orange transition-colors">Як замовити</a></li>
+            <li><a href="#delivery" class="text-slate-400 hover:text-brand-orange transition-colors">Доставка і оплата</a></li>
+            <li><a href="#faq" class="text-slate-400 hover:text-brand-orange transition-colors">Часті питання (FAQ)</a></li>
+            <li><a href="#contacts" class="text-slate-400 hover:text-brand-orange transition-colors">Контакти</a></li>
+          </ul>
+        </div>
+
+        <!-- Колонка 3: правова інформація -->
+        <div>
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Правова інформація</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li>
+              <a href="./legal/policy.html" data-legal="policy" class="legal-link text-slate-400 hover:text-brand-orange transition-colors">
+                Політика конфіденційності
+              </a>
+            </li>
+            <li>
+              <a href="./legal/agreement.html" data-legal="agreement" class="legal-link text-slate-400 hover:text-brand-orange transition-colors">
+                Користувацька угода / Оферта
+              </a>
+            </li>
+            <li>
+              <a href="./legal/warranty.html" data-legal="warranty" class="legal-link text-slate-400 hover:text-brand-orange transition-colors">
+                Гарантія та повернення (14 днів)
+              </a>
+            </li>
+            <li>
+              <a href="./legal/terms.html" data-legal="terms" class="legal-link text-slate-400 hover:text-brand-orange transition-colors">
+                Умови використання сайту
+              </a>
+            </li>
+            <li>
+              <button type="button" id="open-cookie-settings" class="text-slate-400 hover:text-brand-orange transition-colors cursor-pointer text-left">
+                Політика та налаштування Cookie
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Колонка 4: контакти -->
+        <div>
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Контакти</h4>
+          <ul class="space-y-2.5 text-sm text-slate-400 leading-relaxed">
+            <li>
+              Email:
+              <a href="mailto:support@benderenko.shop" class="text-brand-amber hover:underline break-all">support@benderenko.shop</a>
+            </li>
+            <li>
+              Telegram:
+              <a href="https://t.me/benderenko_support_bot" target="_blank" rel="noopener noreferrer" class="text-brand-amber hover:underline">@benderenko_support_bot</a>
+            </li>
+            <li class="text-slate-400">Графік: Пн–Нд, 09:00–20:00</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Нижній рядок -->
+      <div class="pt-6 text-xs text-slate-400">
+        <p class="text-[11px] leading-relaxed text-slate-500 max-w-5xl">
+          Дисклеймер: товари загального вжитку, представлені на сайті, не є лікарськими засобами або медичними виробами.
+          Зовнішній вигляд, комплектація та наявність товару можуть відрізнятися від ілюстрацій та уточнюються під час підтвердження замовлення менеджером.
+          Інформація на цій сторінці має ознайомчий характер і не є публічною офертою до моменту підтвердження замовлення.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= МОДАЛКА ШВИДКОГО ПЕРЕГЛЯДУ ТОВАРУ ================= -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-brand-dark/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-lift relative border border-brand-border max-h-[90vh] overflow-y-auto">
+      <button type="button" id="modal-close" class="absolute right-4 top-4 w-9 h-9 rounded-full bg-brand-canvas hover:bg-brand-border text-brand-dark flex items-center justify-center transition-colors cursor-pointer" aria-label="Закрити вікно">
+        ✕
+      </button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ================= ПРЕВ'Ю-МОДАЛКА ДЛЯ ЮРИДИЧНИХ ПОСИЛАНЬ ================= -->
+  <div id="legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-brand-dark/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-7 shadow-lift relative border border-brand-border">
+      <button type="button" id="legal-modal-close" class="absolute right-4 top-4 w-9 h-9 rounded-full bg-brand-canvas hover:bg-brand-border text-brand-dark flex items-center justify-center transition-colors cursor-pointer" aria-label="Закрити вікно">
+        ✕
+      </button>
+      <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-brand-orange mb-1">Демо-прев'ю документа</span>
+      <h3 id="legal-modal-title" class="font-display font-bold text-xl text-brand-dark pr-8"></h3>
+      <p id="legal-modal-text" class="mt-3 text-sm text-brand-muted leading-relaxed"></p>
+      <div class="mt-4 p-3.5 rounded-2xl bg-brand-canvas border border-brand-border text-xs text-brand-dark">
+        Шлях на GitHub Pages: <code id="legal-modal-path" class="font-mono font-semibold text-brand-orange"></code>
+      </div>
+      <div class="mt-5 flex justify-end">
+        <button type="button" id="legal-modal-ok" class="px-5 py-2.5 rounded-xl bg-brand-dark text-white text-sm font-semibold hover:bg-brand-darkSoft transition-colors cursor-pointer">
+          Зрозуміло
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= COOKIE-БАНЕР ================= -->
+  <div id="cookie-banner" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-md z-40 hidden">
+    <div class="bg-brand-dark text-white rounded-2xl p-4 sm:p-5 shadow-lift border border-white/10">
+      <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+        Ми використовуємо файли cookie, щоб сайт працював коректно та зберігав ваші налаштування.
+        Детальніше — у <button type="button" data-legal="policy" class="text-brand-amber underline cursor-pointer">Політиці конфіденційності</button>.
+      </p>
+      <div class="mt-3.5 flex items-center gap-2.5">
+        <button type="button" id="cookie-accept" class="flex-1 py-2 px-3 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+          Прийняти
+        </button>
+        <button type="button" id="cookie-essential" class="flex-1 py-2 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+          Лише необхідні
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TOAST-ПОВІДОМЛЕННЯ ================= -->
+  <div id="toast" class="fixed top-20 right-4 z-50 hidden max-w-sm bg-brand-dark text-white px-5 py-3.5 rounded-2xl shadow-lift border border-brand-orange/40 text-sm font-medium"></div>
+
+  <!-- ================= КНОПКА «ВГОРУ» ================= -->
+  <button
+    id="back-to-top"
+    type="button"
+    aria-label="Повернутися вгору"
+    class="fixed bottom-5 right-5 z-30 w-11 h-11 rounded-2xl bg-white border border-brand-border shadow-soft text-brand-dark hover:bg-brand-orange hover:text-white hover:border-brand-orange transition-all opacity-0 pointer-events-none translate-y-2 flex items-center justify-center cursor-pointer"
+  >
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------- 1. ДАНІ КАТАЛОГУ (6 прикладних позицій) ---------- */
+      const PRODUCTS = [
+        {
+          id: 'power-lamp',
+          category: 'home',
+          categoryLabel: 'Для дому',
+          badge: 'ХІТ',
+          badgeColor: 'bg-brand-red text-white',
+          title: 'Акумуляторний LED-ліхтар для дому',
+          price: '690 грн',
+          shortDesc: 'Яскраве світло на випадок відключень, 3 режими роботи та зарядка від USB.',
+          specs: ['Автономність до 8 годин', 'Зарядка Type-C / USB', 'Зручний гачок для підвішування'],
+          folder: './power-lamp/',
+          gradient: 'from-[#FFF4E5] to-[#F3F6FA]',
+          svg: `<svg viewBox="0 0 180 120" class="w-36 h-24" fill="none"><rect x="68" y="34" width="44" height="58" rx="10" fill="#141C24"/><rect x="74" y="42" width="32" height="34" rx="6" fill="#FFE082"/><path d="M78 34V24C78 17 102 17 102 24V34" stroke="#F57600" stroke-width="5" stroke-linecap="round"/><circle cx="90" cy="83" r="4" fill="#F57600"/><circle cx="90" cy="59" r="30" fill="#FFB400" opacity="0.22"/></svg>`
+        },
+        {
+          id: 'auto-vacuum',
+          category: 'auto',
+          categoryLabel: 'Автотовари',
+          badge: 'ПОПУЛЯРНЕ',
+          badgeColor: 'bg-brand-orange text-white',
+          title: 'Компактний автопилосос 2-в-1',
+          price: '890 грн',
+          shortDesc: 'Швидке прибирання салону, щілин між сидіннями та багажника без дротів.',
+          specs: ['Акумуляторне живлення', 'Насадки у комплекті', 'Мийний багаторазовий фільтр'],
+          folder: './auto-vacuum/',
+          gradient: 'from-[#EAF1F8] to-[#FFFFFF]',
+          svg: `<svg viewBox="0 0 180 120" class="w-36 h-24" fill="none"><rect x="44" y="46" width="76" height="34" rx="17" fill="#141C24"/><path d="M120 56L146 50V76L120 70V56Z" fill="#F57600"/><rect x="56" y="56" width="28" height="14" rx="7" fill="#B8C7D6"/><path d="M68 80L60 98H74L80 80" fill="#1D2834"/></svg>`
+        },
+        {
+          id: 'trunk-organizer',
+          category: 'auto',
+          categoryLabel: 'Автотовари',
+          badge: 'ПРАКТИЧНО',
+          badgeColor: 'bg-brand-dark text-white',
+          title: 'Складаний органайзер у багажник',
+          price: '750 грн',
+          shortDesc: 'Порядок у машині: секції для інструментів, автохімії та покупок.',
+          specs: ['Щільна вологостійка тканина', 'Складається за кілька секунд', 'Ручки для перенесення'],
+          folder: './trunk-organizer/',
+          gradient: 'from-[#F1F5F9] to-[#FFF6EB]',
+          svg: `<svg viewBox="0 0 180 120" class="w-36 h-24" fill="none"><rect x="34" y="42" width="112" height="52" rx="8" fill="#141C24"/><rect x="42" y="48" width="30" height="40" rx="4" fill="#2A3746"/><rect x="76" y="48" width="30" height="40" rx="4" fill="#2A3746"/><rect x="110" y="48" width="28" height="40" rx="4" fill="#2A3746"/><path d="M34 52H146" stroke="#F57600" stroke-width="4"/></svg>`
+        },
+        {
+          id: 'kitchen-sealer',
+          category: 'home',
+          categoryLabel: 'Для дому',
+          badge: 'НОВИНКА',
+          badgeColor: 'bg-brand-amber text-brand-dark',
+          title: 'Кухонний вакууматор для продуктів',
+          price: '990 грн',
+          shortDesc: 'Допомагає довше зберігати свіжість овочів, м’яса та заготовок у холодильнику.',
+          specs: ['Просте керування однією кнопкою', 'Компактний корпус для шухляди', 'Підходить для сухих і вологих продуктів'],
+          folder: './kitchen-sealer/',
+          gradient: 'from-[#FFFFFF] to-[#F3F6FA]',
+          svg: `<svg viewBox="0 0 180 120" class="w-36 h-24" fill="none"><rect x="30" y="46" width="120" height="40" rx="12" fill="#FFFFFF" stroke="#141C24" stroke-width="4"/><rect x="40" y="54" width="100" height="10" rx="5" fill="#141C24"/><circle cx="52" cy="74" r="4" fill="#F57600"/><circle cx="68" cy="74" r="4" fill="#B8C7D6"/><rect x="92" y="71" width="44" height="6" rx="3" fill="#FFB400"/></svg>`
+        },
+        {
+          id: 'thermo-mug',
+          category: 'gadgets',
+          categoryLabel: 'Гаджети',
+          badge: 'ІДЕЯ ПОДАРУНКА',
+          badgeColor: 'bg-brand-dark text-white',
+          title: 'Термокружка з LED-індикатором',
+          price: '490 грн',
+          shortDesc: 'Показує температуру напою дотиком до кришки. Зручно в дорогу та офіс.',
+          specs: ['Нержавіюча сталь всередині', 'Герметична кришка', 'Об’єм 500 мл'],
+          folder: './thermo-mug/',
+          gradient: 'from-[#FFF3E0] to-[#EEF2F6]',
+          svg: `<svg viewBox="0 0 180 120" class="w-36 h-24" fill="none"><rect x="70" y="26" width="40" height="72" rx="14" fill="#141C24"/><rect x="70" y="26" width="40" height="18" rx="8" fill="#1D2834"/><circle cx="90" cy="35" r="5" fill="#F57600"/><rect x="74" y="48" width="32" height="38" rx="6" fill="#22303F"/><path d="M84 67H96" stroke="#FFB400" stroke-width="3" stroke-linecap="round"/></svg>`
+        },
+        {
+          id: 'camp-lantern',
+          category: 'outdoor',
+          categoryLabel: 'Відпочинок',
+          badge: 'КЕМПІНГ',
+          badgeColor: 'bg-brand-orange text-white',
+          title: 'Складаний туристичний ліхтар',
+          price: '560 грн',
+          shortDesc: 'Рівномірне розсіяне світло на 360° для намету, дачі або вечірніх прогулянок.',
+          specs: ['Складаний корпус', 'М’яке світло без відблисків', 'Легка вага'],
+          folder: './camp-lantern/',
+          gradient: 'from-[#EDF3EE] to-[#FFF7EB]',
+          svg: `<svg viewBox="0 0 180 120" class="w-36 h-24" fill="none"><rect x="64" y="28" width="52" height="12" rx="5" fill="#141C24"/><rect x="64" y="80" width="52" height="14" rx="5" fill="#141C24"/><rect x="70" y="40" width="40" height="40" rx="6" fill="#FFE082"/><path d="M74 28V20C74 14 106 14 106 20V28" stroke="#F57600" stroke-width="4"/><circle cx="90" cy="60" r="26" fill="#FFB400" opacity="0.22"/></svg>`
+        }
+      ];
+
+      const catalogGrid = document.getElementById('catalog-grid');
+      const filterBtns = document.querySelectorAll('.filter-btn');
+
+      function renderProducts(filter = 'all') {
+        const filtered = filter === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category === filter);
+        catalogGrid.innerHTML = filtered.map(p => `
+          <article class="product-card bg-white rounded-3xl border border-brand-border p-4 sm:p-5 flex flex-col justify-between shadow-soft">
+            <div>
+              <div class="rounded-2xl bg-gradient-to-br ${p.gradient} h-44 flex items-center justify-center relative overflow-hidden border border-brand-border/50">
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider ${p.badgeColor}">
+                  ${p.badge}
+                </span>
+                <span class="absolute bottom-2.5 right-3 text-[11px] font-medium text-brand-muted bg-white/80 backdrop-blur-sm px-2 py-0.5 rounded-md">
+                  ${p.categoryLabel}
+                </span>
+                ${p.svg}
+              </div>
+              <h3 class="mt-4 font-display font-bold text-lg text-brand-dark leading-snug">${p.title}</h3>
+              <p class="mt-1.5 text-sm text-brand-muted leading-relaxed">${p.shortDesc}</p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-brand-border flex items-center justify-between gap-3">
+              <div>
+                <div class="text-[11px] text-brand-muted">Приклад ціни</div>
+                <div class="font-display font-extrabold text-xl text-brand-dark">${p.price}</div>
+              </div>
+              <button
+                type="button"
+                data-product-id="${p.id}"
+                class="open-product-btn px-4 py-2.5 rounded-xl bg-brand-dark hover:bg-brand-orange text-white text-sm font-semibold transition-colors cursor-pointer"
+              >
+                Детальніше
+              </button>
+            </div>
+          </article>
+        `).join('');
+
+        catalogGrid.querySelectorAll('.open-product-btn').forEach(btn => {
+          btn.addEventListener('click', () => openProductModal(btn.dataset.productId));
+        });
+      }
+
+      renderProducts('all');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => {
+            b.classList.remove('bg-brand-dark', 'text-white', 'active');
+            b.classList.add('bg-white', 'border', 'border-brand-border', 'text-brand-muted');
+          });
+          btn.classList.add('bg-brand-dark', 'text-white', 'active');
+          btn.classList.remove('bg-white', 'border', 'border-brand-border', 'text-brand-muted');
+          renderProducts(btn.dataset.filter);
+        });
+      });
+
+      /* ---------- 2. МОДАЛКА ТОВАРУ ---------- */
+      const productModal = document.getElementById('product-modal');
+      const modalBody = document.getElementById('modal-body');
+      const modalClose = document.getElementById('modal-close');
+
+      function openProductModal(id) {
+        const p = PRODUCTS.find(item => item.id === id);
+        if (!p) return;
+        modalBody.innerHTML = `
+          <div class="rounded-2xl bg-gradient-to-br ${p.gradient} h-44 flex items-center justify-center border border-brand-border/60 mb-5">
+            ${p.svg}
+          </div>
+          <span class="inline-block px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider ${p.badgeColor} mb-2">${p.badge}</span>
+          <h3 id="modal-title" class="font-display font-bold text-2xl text-brand-dark">${p.title}</h3>
+          <div class="mt-2 font-display font-extrabold text-2xl text-brand-orange">${p.price}</div>
+          <p class="mt-3 text-sm text-brand-muted leading-relaxed">${p.shortDesc}</p>
+          <ul class="mt-4 space-y-2 text-sm text-brand-dark">
+            ${p.specs.map(s => `<li class="flex items-center gap-2"><span class="text-brand-orange font-bold">✓</span><span>${s}</span></li>`).join('')}
+          </ul>
+          <div class="mt-5 p-3.5 rounded-2xl bg-brand-canvas border border-brand-border text-xs text-brand-muted">
+            Папка майбутнього оферу на GitHub Pages: <code class="font-mono font-semibold text-brand-dark">${p.folder}</code>
+          </div>
+          <div class="mt-5 flex flex-col sm:flex-row gap-2.5">
+            <a href="#contacts" id="modal-order-link" class="flex-1 text-center py-3 px-4 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white font-semibold text-sm shadow-glow transition-colors">
+              Уточнити наявність
+            </a>
+            <button type="button" id="modal-dismiss" class="py-3 px-4 rounded-xl bg-brand-canvas hover:bg-brand-border text-brand-dark font-semibold text-sm transition-colors cursor-pointer">
+              Закрити
+            </button>
+          </div>
+        `;
+        productModal.classList.remove('hidden');
+        productModal.classList.add('flex');
+        document.getElementById('modal-dismiss').addEventListener('click', closeProductModal);
+        document.getElementById('modal-order-link').addEventListener('click', closeProductModal);
+      }
+
+      function closeProductModal() {
+        productModal.classList.add('hidden');
+        productModal.classList.remove('flex');
+      }
+
+      modalClose.addEventListener('click', closeProductModal);
+      productModal.addEventListener('click', (e) => {
+        if (e.target === productModal) closeProductModal();
+      });
+
+      /* ---------- 3. МОДАЛКА ЮРИДИЧНИХ ПОСИЛАНЬ ---------- */
+      const LEGAL_DOCS = {
+        policy: {
+          title: 'Політика конфіденційності',
+          text: 'На продакшені тут розміщується повний текст політики обробки персональних даних (імʼя, номер телефону, файли cookie, аналітика), адаптований під benderenko.shop та партнерку 7leads.',
+          path: './legal/policy.html'
+        },
+        agreement: {
+          title: 'Користувацька угода / Публічна оферта',
+          text: 'На продакшені тут розміщується текст угоди та публічної оферти з вашими реальними реквізитами продавця, порядком оформлення та виконання замовлень.',
+          path: './legal/agreement.html'
+        },
+        warranty: {
+          title: 'Гарантія та повернення (14 днів)',
+          text: 'На продакшені тут розміщуються умови обміну й повернення товару належної якості протягом 14 днів, порядок огляду на пошті та дії при виявленні браку.',
+          path: './legal/warranty.html'
+        },
+        terms: {
+          title: 'Умови використання сайту',
+          text: 'На продакшені тут описуються правила користування сайтом benderenko.shop, обмеження відповідальності та порядок оновлення інформації.',
+          path: './legal/terms.html'
+        }
+      };
+
+      const legalModal = document.getElementById('legal-modal');
+      function openLegalModal(key) {
+        const doc = LEGAL_DOCS[key];
+        if (!doc) return;
+        document.getElementById('legal-modal-title').textContent = doc.title;
+        document.getElementById('legal-modal-text').textContent = doc.text;
+        document.getElementById('legal-modal-path').textContent = doc.path;
+        legalModal.classList.remove('hidden');
+        legalModal.classList.add('flex');
+      }
+      function closeLegalModal() {
+        legalModal.classList.add('hidden');
+        legalModal.classList.remove('flex');
+      }
+
+      document.querySelectorAll('[data-legal]').forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          openLegalModal(el.dataset.legal);
+        });
+      });
+      document.getElementById('legal-modal-close').addEventListener('click', closeLegalModal);
+      document.getElementById('legal-modal-ok').addEventListener('click', closeLegalModal);
+      legalModal.addEventListener('click', (e) => {
+        if (e.target === legalModal) closeLegalModal();
+      });
+
+      /* ---------- 4. КАЛЬКУЛЯТОР ОРІЄНТОВНОЇ ДОСТАВКИ ---------- */
+      let selectedCarrier = 'np';
+      const carrierBtns = document.querySelectorAll('.carrier-btn');
+      const calcCity = document.getElementById('calc-city');
+      const calcAmount = document.getElementById('calc-amount');
+      const calcAmountLabel = document.getElementById('calc-amount-label');
+      const calcDays = document.getElementById('calc-days');
+      const calcHint = document.getElementById('calc-hint');
+
+      function updateCalculator() {
+        const amount = Number(calcAmount.value);
+        const city = calcCity.value;
+        calcAmountLabel.textContent = amount.toLocaleString('uk-UA') + ' грн';
+
+        let daysText = '1–2 робочі дні';
+        let hintText = '';
+
+        if (selectedCarrier === 'np') {
+          if (city === 'center') daysText = '1–2 робочі дні';
+          else if (city === 'city') daysText = '1–3 робочі дні';
+          else daysText = '2–4 робочі дні';
+          const fee = Math.round(20 + amount * 0.02);
+          hintText = `Орієнтовна комісія за накладений платіж (Нова Пошта): <strong>~${fee} грн</strong> (20 грн + 2% від суми). Точний тариф перевізника уточнює менеджер.`;
+        } else {
+          if (city === 'center') daysText = '3–4 робочі дні';
+          else if (city === 'city') daysText = '4–5 робочих днів';
+          else daysText = '4–6 робочих днів';
+          const fee = Math.max(10, Math.round(amount * 0.02));
+          hintText = `Орієнтовна комісія за переказ коштів (Укрпошта): <strong>~${fee} грн</strong> (залежно від тарифу). Оплата при отриманні після огляду.`;
+        }
+
+        calcDays.textContent = daysText;
+        calcHint.innerHTML = hintText;
+      }
+
+      carrierBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedCarrier = btn.dataset.carrier;
+          carrierBtns.forEach(b => {
+            b.classList.remove('bg-brand-orange', 'text-white', 'border-brand-orange');
+            b.classList.add('bg-brand-darkSoft', 'text-slate-200', 'border-white/10');
+          });
+          btn.classList.add('bg-brand-orange', 'text-white', 'border-brand-orange');
+          btn.classList.remove('bg-brand-darkSoft', 'text-slate-200', 'border-white/10');
+          updateCalculator();
+        });
+      });
+
+      calcCity.addEventListener('change', updateCalculator);
+      calcAmount.addEventListener('input', updateCalculator);
+      updateCalculator();
+
+      /* ---------- 5. FAQ АКОРДЕОН ---------- */
+      document.querySelectorAll('.faq-item').forEach(item => {
+        const trigger = item.querySelector('.faq-trigger');
+        const content = item.querySelector('.faq-content');
+        trigger.addEventListener('click', () => {
+          const isOpen = item.dataset.open === 'true';
+          document.querySelectorAll('.faq-item').forEach(other => {
+            other.dataset.open = 'false';
+            other.querySelector('.faq-content').style.maxHeight = null;
+          });
+          if (!isOpen) {
+            item.dataset.open = 'true';
+            content.style.maxHeight = content.scrollHeight + 'px';
+          }
+        });
+      });
+
+      window.addEventListener('resize', () => {
+        document.querySelectorAll('.faq-item[data-open="true"] .faq-content').forEach(content => {
+          content.style.maxHeight = content.scrollHeight + 'px';
+        });
+      });
+
+      /* ---------- 6. TOAST-ПОВІДОМЛЕННЯ ---------- */
+      const toastEl = document.getElementById('toast');
+      let toastTimer;
+
+      function showToast(message) {
+        if (!toastEl) return;
+        toastEl.textContent = message;
+        toastEl.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 4200);
+      }
+
+      /* ---------- 7. МОБІЛЬНЕ МЕНЮ ---------- */
+      const menuToggle = document.getElementById('menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      function setMenu(open) {
+        mobileMenu.classList.toggle('hidden', !open);
+        iconOpen.classList.toggle('hidden', open);
+        iconClose.classList.toggle('hidden', !open);
+        menuToggle.setAttribute('aria-expanded', String(open));
+      }
+
+      menuToggle.addEventListener('click', () => {
+        setMenu(mobileMenu.classList.contains('hidden'));
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => setMenu(false));
+      });
+
+      /* ---------- 8. SCROLL PROGRESS & BACK TO TOP ---------- */
+      const scrollProgress = document.getElementById('scroll-progress');
+      const backToTop = document.getElementById('back-to-top');
+
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        scrollProgress.style.width = `${progress}%`;
+
+        if (scrollTop > 420) {
+          backToTop.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+        } else {
+          backToTop.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+        }
+      }, { passive: true });
+
+      backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      /* ---------- 9. 3D-TILT + MOUSE-FOLLOW GLOW ---------- */
+      const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (supportsHover && !reducedMotion) {
+        document.querySelectorAll('.tilt-card').forEach(card => {
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const rx = ((y / rect.height) - 0.5) * -5;
+            const ry = ((x / rect.width) - 0.5) * 5;
+            card.style.setProperty('--mouse-x', `${x}px`);
+            card.style.setProperty('--mouse-y', `${y}px`);
+            card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+          });
+          card.addEventListener('mouseleave', () => {
+            card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
+          });
+        });
+      }
+
+      /* ---------- 10. INTERSECTION OBSERVER (ПЛАВНА ПОЯВА) ---------- */
+      if ('IntersectionObserver' in window && !reducedMotion) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+      } else {
+        document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
+      }
+
+      /* ---------- 11. COOKIE-ЗГОДА ---------- */
+      const cookieBanner = document.getElementById('cookie-banner');
+      const COOKIE_KEY = 'benderenko_cookie_choice';
+
+      if (!localStorage.getItem(COOKIE_KEY)) {
+        setTimeout(() => cookieBanner.classList.remove('hidden'), 900);
+      }
+
+      document.getElementById('cookie-accept').addEventListener('click', () => {
+        localStorage.setItem(COOKIE_KEY, 'all');
+        cookieBanner.classList.add('hidden');
+        showToast('Налаштування cookie збережено.');
+      });
+      document.getElementById('cookie-essential').addEventListener('click', () => {
+        localStorage.setItem(COOKIE_KEY, 'essential');
+        cookieBanner.classList.add('hidden');
+        showToast('Збережено: лише необхідні cookie.');
+      });
+      document.getElementById('open-cookie-settings').addEventListener('click', () => {
+        cookieBanner.classList.remove('hidden');
+      });
+
+      /* ---------- 12. ПОТОЧНИЙ РІК ---------- */
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+
+      // Закриття модалок по Esc
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeProductModal();
+          closeLegalModal();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
