@@ -1,0 +1,34 @@
+[
+  {
+    "id": "shafa",
+    "category": "home",
+    "title": "Шафа-органайзер з тканини",
+    "price": "899 грн",
+    "image": "/shafa/img/offer.jpg",
+    "folder": "/shafa/"
+  },
+  {
+    "id": "susharka",
+    "category": "home",
+    "title": "Настінна висувна сушарка для білизни",
+    "price": "999 грн",
+    "image": "/susharka/img/offer.jpg",
+    "folder": "/susharka/"
+  },
+  {
+    "id": "organaizery",
+    "category": "home",
+    "title": "Набір органайзерів для одягу та білизни",
+    "price": "399 грн",
+    "image": "/organaizery/img/offer.jpg",
+    "folder": "/organaizery/"
+  },
+  {
+    "id": "pylosos",
+    "category": "home",
+    "title": "Бездротовий міні пилосос від шерсті та кліщів",
+    "price": "890 грн",
+    "image": "/pylosos/img/offer.jpg",
+    "folder": "/pylosos/"
+  }
+]

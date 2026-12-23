@@ -1,0 +1,30 @@
+{
+  "shafa": {
+    "offer_id": "291",
+    "products": "291",
+    "price": "899",
+    "sale": "53",
+    "country": "UA"
+  },
+  "susharka": {
+    "offer_id": "4219",
+    "products": "4341",
+    "price": "999",
+    "sale": "53",
+    "country": "UA"
+  },
+  "organaizery": {
+    "offer_id": "3079",
+    "products": "3187",
+    "price": "399",
+    "sale": "53",
+    "country": "UA"
+  },
+  "pylosos": {
+    "offer_id": "2831",
+    "products": "2939",
+    "price": "890",
+    "sale": "53",
+    "country": "UA"
+  }
+}

@@ -783,67 +783,7 @@
     </section>
 
     <!-- ================= ВІДГУКИ ПОКУПЦІВ ================= -->
-    <section id="reviews" class="py-16 sm:py-20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- ПІДКАЗКА: замініть приклади нижче на ваші реальні відгуки після перших відправок -->
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal">
-          <div>
-            <span class="inline-block text-xs font-bold uppercase tracking-widest text-brand-orange mb-2">Досвід клієнтів</span>
-            <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-brand-dark">Що кажуть покупці</h2>
-          </div>
-          <span class="text-xs text-brand-muted bg-white border border-brand-border px-3 py-1.5 rounded-full self-start sm:self-auto">
-            Приклади відгуків про сервіс
-          </span>
-        </div>
-
-        <div class="grid md:grid-cols-3 gap-6">
-          <article class="bg-white rounded-3xl border border-brand-border p-6 shadow-soft flex flex-col justify-between reveal">
-            <div>
-              <div class="flex items-center gap-1 text-brand-amber mb-4" aria-label="Оцінка 5 з 5">
-                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-              </div>
-              <p class="text-sm sm:text-base text-brand-dark leading-relaxed">
-                «Замовляв ліхтар для дому — передзвонили швидко, без нав'язування. Запакували акуратно, на пошті все перевірив і тільки тоді оплатив. Працює відмінно.»
-              </p>
-            </div>
-            <div class="mt-6 pt-4 border-t border-brand-border flex items-center justify-between text-sm">
-              <span class="font-semibold text-brand-dark">Олександр М.</span>
-              <span class="text-brand-muted">м. Вінниця</span>
-            </div>
-          </article>
-
-          <article class="bg-white rounded-3xl border border-brand-border p-6 shadow-soft flex flex-col justify-between reveal">
-            <div>
-              <div class="flex items-center gap-1 text-brand-amber mb-4" aria-label="Оцінка 5 з 5">
-                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-              </div>
-              <p class="text-sm sm:text-base text-brand-dark leading-relaxed">
-                «Сподобалось, що не просили передоплату на карту. Органайзер у багажник приїхав на другий день, якість краща, ніж очікувала за ці гроші.»
-              </p>
-            </div>
-            <div class="mt-6 pt-4 border-t border-brand-border flex items-center justify-between text-sm">
-              <span class="font-semibold text-brand-dark">Ірина К.</span>
-              <span class="text-brand-muted">м. Львів</span>
-            </div>
-          </article>
-
-          <article class="bg-white rounded-3xl border border-brand-border p-6 shadow-soft flex flex-col justify-between reveal">
-            <div>
-              <div class="flex items-center gap-1 text-brand-amber mb-4" aria-label="Оцінка 5 з 5">
-                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-              </div>
-              <p class="text-sm sm:text-base text-brand-dark leading-relaxed">
-                «Брав на подарунок термокружку. Уточнив деталі в підтримці — відповіли чітко і по справі. Дякую за швидку відправку!»
-              </p>
-            </div>
-            <div class="mt-6 pt-4 border-t border-brand-border flex items-center justify-between text-sm">
-              <span class="font-semibold text-brand-dark">Дмитро П.</span>
-              <span class="text-brand-muted">м. Дніпро</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
+    
 
     <!-- ================= FAQ ================= -->
     <section id="faq" class="py-16 sm:py-20 bg-white border-y border-brand-border">
@@ -1155,87 +1095,9 @@
     (function () {
       'use strict';
 
-      /* ---------- 1. ДАНІ КАТАЛОГУ (прямі шляхи до папок з index.html) ---------- */
-      const PRODUCTS = [
-        {
-          id: 'power-lamp',
-          category: 'home',
-          categoryLabel: 'Для дому',
-          badge: 'ХІТ',
-          badgeColor: 'bg-brand-red text-white',
-          title: 'Акумуляторний LED-ліхтар для дому',
-          price: '690 грн',
-          shortDesc: 'Яскраве світло на випадок відключень, 3 режими роботи та зарядка від USB.',
-          folder: '/power-lamp/',
-          gradient: 'from-[#FFF4E5] to-[#F3F6FA]',
-          svg: `<svg viewBox="0 0 180 120" class="w-36 h-24" fill="none"><rect x="68" y="34" width="44" height="58" rx="10" fill="#141C24"/><rect x="74" y="42" width="32" height="34" rx="6" fill="#FFE082"/><path d="M78 34V24C78 17 102 17 102 24V34" stroke="#F57600" stroke-width="5" stroke-linecap="round"/><circle cx="90" cy="83" r="4" fill="#F57600"/><circle cx="90" cy="59" r="30" fill="#FFB400" opacity="0.22"/></svg>`
-        },
-        {
-          id: 'auto-vacuum',
-          category: 'auto',
-          categoryLabel: 'Автотовари',
-          badge: 'ПОПУЛЯРНЕ',
-          badgeColor: 'bg-brand-orange text-white',
-          title: 'Компактний автопилосос 2-в-1',
-          price: '890 грн',
-          shortDesc: 'Швидке прибирання салону, щілин між сидіннями та багажника без дротів.',
-          folder: '/auto-vacuum/',
-          gradient: 'from-[#EAF1F8] to-[#FFFFFF]',
-          svg: `<svg viewBox="0 0 180 120" class="w-36 h-24" fill="none"><rect x="44" y="46" width="76" height="34" rx="17" fill="#141C24"/><path d="M120 56L146 50V76L120 70V56Z" fill="#F57600"/><rect x="56" y="56" width="28" height="14" rx="7" fill="#B8C7D6"/><path d="M68 80L60 98H74L80 80" fill="#1D2834"/></svg>`
-        },
-        {
-          id: 'trunk-organizer',
-          category: 'auto',
-          categoryLabel: 'Автотовари',
-          badge: 'ПРАКТИЧНО',
-          badgeColor: 'bg-brand-dark text-white',
-          title: 'Складаний органайзер у багажник',
-          price: '750 грн',
-          shortDesc: 'Порядок у машині: секції для інструментів, автохімії та покупок.',
-          folder: '/trunk-organizer/',
-          gradient: 'from-[#F1F5F9] to-[#FFF6EB]',
-          svg: `<svg viewBox="0 0 180 120" class="w-36 h-24" fill="none"><rect x="34" y="42" width="112" height="52" rx="8" fill="#141C24"/><rect x="42" y="48" width="30" height="40" rx="4" fill="#2A3746"/><rect x="76" y="48" width="30" height="40" rx="4" fill="#2A3746"/><rect x="110" y="48" width="28" height="40" rx="4" fill="#2A3746"/><path d="M34 52H146" stroke="#F57600" stroke-width="4"/></svg>`
-        },
-        {
-          id: 'kitchen-sealer',
-          category: 'home',
-          categoryLabel: 'Для дому',
-          badge: 'НОВИНКА',
-          badgeColor: 'bg-brand-amber text-brand-dark',
-          title: 'Кухонний вакууматор для продуктів',
-          price: '990 грн',
-          shortDesc: 'Допомагає довше зберігати свіжість овочів, м’яса та заготовок у холодильнику.',
-          folder: '/kitchen-sealer/',
-          gradient: 'from-[#FFFFFF] to-[#F3F6FA]',
-          svg: `<svg viewBox="0 0 180 120" class="w-36 h-24" fill="none"><rect x="30" y="46" width="120" height="40" rx="12" fill="#FFFFFF" stroke="#141C24" stroke-width="4"/><rect x="40" y="54" width="100" height="10" rx="5" fill="#141C24"/><circle cx="52" cy="74" r="4" fill="#F57600"/><circle cx="68" cy="74" r="4" fill="#B8C7D6"/><rect x="92" y="71" width="44" height="6" rx="3" fill="#FFB400"/></svg>`
-        },
-        {
-          id: 'thermo-mug',
-          category: 'gadgets',
-          categoryLabel: 'Гаджети',
-          badge: 'ІДЕЯ ПОДАРУНКА',
-          badgeColor: 'bg-brand-dark text-white',
-          title: 'Термокружка з LED-індикатором',
-          price: '490 грн',
-          shortDesc: 'Показує температуру напою дотиком до кришки. Зручно в дорогу та офіс.',
-          folder: '/thermo-mug/',
-          gradient: 'from-[#FFF3E0] to-[#EEF2F6]',
-          svg: `<svg viewBox="0 0 180 120" class="w-36 h-24" fill="none"><rect x="70" y="26" width="40" height="72" rx="14" fill="#141C24"/><rect x="70" y="26" width="40" height="18" rx="8" fill="#1D2834"/><circle cx="90" cy="35" r="5" fill="#F57600"/><rect x="74" y="48" width="32" height="38" rx="6" fill="#22303F"/><path d="M84 67H96" stroke="#FFB400" stroke-width="3" stroke-linecap="round"/></svg>`
-        },
-        {
-          id: 'camp-lantern',
-          category: 'outdoor',
-          categoryLabel: 'Відпочинок',
-          badge: 'КЕМПІНГ',
-          badgeColor: 'bg-brand-orange text-white',
-          title: 'Складаний туристичний ліхтар',
-          price: '560 грн',
-          shortDesc: 'Рівномірне розсіяне світло на 360° для намету, дачі або вечірніх прогулянок.',
-          folder: '/camp-lantern/',
-          gradient: 'from-[#EDF3EE] to-[#FFF7EB]',
-          svg: `<svg viewBox="0 0 180 120" class="w-36 h-24" fill="none"><rect x="64" y="28" width="52" height="12" rx="5" fill="#141C24"/><rect x="64" y="80" width="52" height="14" rx="5" fill="#141C24"/><rect x="70" y="40" width="40" height="40" rx="6" fill="#FFE082"/><path d="M74 28V20C74 14 106 14 106 20V28" stroke="#F57600" stroke-width="4"/><circle cx="90" cy="60" r="26" fill="#FFB400" opacity="0.22"/></svg>`
-        }
-      ];
+      /* ---------- 1. ДАНІ КАТАЛОГУ (assets/products.json, оновлює _tools/add_landing.py) ---------- */
+      let PRODUCTS = [];
+      const LABELS = { home: 'Для дому', auto: 'Автотовари', gadgets: 'Гаджети', outdoor: 'Відпочинок' };
 
       const catalogGrid = document.getElementById('catalog-grid');
       const filterBtns = document.querySelectorAll('.filter-btn');
@@ -1245,19 +1107,15 @@
         catalogGrid.innerHTML = filtered.map(p => `
           <article class="product-card bg-white rounded-3xl border border-brand-border p-4 sm:p-5 flex flex-col justify-between shadow-soft">
             <div>
-              <a href="${p.folder}" class="rounded-2xl bg-gradient-to-br ${p.gradient} h-44 flex items-center justify-center relative overflow-hidden border border-brand-border/50">
-                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider ${p.badgeColor}">
-                  ${p.badge}
-                </span>
+              <a href="${p.folder}" class="rounded-2xl bg-white h-44 flex items-center justify-center relative overflow-hidden border border-brand-border/50">
+                <img src="${p.image}" alt="${p.title.replace(/"/g, '&quot;')}" loading="lazy" class="w-full h-full object-contain">
                 <span class="absolute bottom-2.5 right-3 text-[11px] font-medium text-brand-muted bg-white/80 backdrop-blur-sm px-2 py-0.5 rounded-md">
-                  ${p.categoryLabel}
+                  ${LABELS[p.category]}
                 </span>
-                ${p.svg}
               </a>
               <h3 class="mt-4 font-display font-bold text-lg text-brand-dark leading-snug">
                 <a href="${p.folder}" class="hover:text-brand-orange transition-colors">${p.title}</a>
               </h3>
-              <p class="mt-1.5 text-sm text-brand-muted leading-relaxed">${p.shortDesc}</p>
             </div>
             <div class="mt-5 pt-4 border-t border-brand-border flex items-center justify-between gap-3">
               <div>
@@ -1275,7 +1133,16 @@
         `).join('');
       }
 
-      renderProducts('all');
+      fetch('/assets/products.json', { cache: 'no-cache' })
+        .then(r => r.json())
+        .then(items => {
+          PRODUCTS = items;
+          filterBtns.forEach(b => {
+            b.hidden = b.dataset.filter !== 'all' && !items.some(p => p.category === b.dataset.filter);
+          });
+          renderProducts('all');
+        })
+        .catch(() => { catalogGrid.textContent = 'Не вдалося завантажити каталог. Оновіть сторінку.'; });
 
       filterBtns.forEach(btn => {
         btn.addEventListener('click', () => {
